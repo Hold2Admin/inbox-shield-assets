@@ -1,10 +1,10 @@
 {
  "template": "Inbox Shield",
- "latest_version": 17,
+ "latest_version": 18,
  "template_url": "https://x.ai/bot/5BvN24GDll7Wca4TxfG1G",
  "updated": "2026-11-30",
  "changes": {
-  "17": "Weekly automatic update check; the checker compares by what each item does, so customized bots get no false alarms.",
+  "18": "Weekly automatic update check; the checker compares by what each item does, so customized bots get no false alarms.",
   "15": "Check for updates (delta check).",
   "14": "Attack now on demand.",
   "13": "Attack Mode Review first (default) or Automatic; known-contact safeguard.",
@@ -15,7 +15,7 @@
   {
    "type": "skill",
    "name": "shield-getting-started",
-   "version": 17,
+   "version": 18,
    "what_changed": "Setup offers Attack Mode Review first or Automatic, \"attack now\", and turns on the weekly update check.",
    "marker": "Update check: ON",
    "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/skill-shield-getting-started.txt",
@@ -64,7 +64,7 @@
   {
    "type": "skill",
    "name": "shield-update-check",
-   "version": 17,
+   "version": 18,
    "what_changed": "Checks for updates by itself every week and only asks you when something is new; you approve or skip each change. Say \"check for updates\" any time.",
    "marker": "Compare by what each item does",
    "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/skill-shield-update-check.txt",
@@ -191,7 +191,7 @@
   {
    "type": "routine",
    "name": "weekly-update-check",
-   "version": 17,
+   "version": 18,
    "schedule": "0 10 * * 3",
    "what_changed": "New: weekly automatic check for Inbox Shield updates; messages you only when something is new.",
    "marker": "by what each item does",
