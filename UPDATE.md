@@ -1,4 +1,4 @@
-# Inbox Shield: one-time update for bots installed before version 16
+# Inbox Shield: one-time update for bots installed before version 17
 
 If you are an Inbox Shield bot and your owner sent you this link:
 
