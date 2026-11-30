@@ -1,24 +1,25 @@
 # Shield: account-level blocks and registrar web forms
 
-Run this right after the weekly Junk check when Attack Mode is on, or whenever the owner asks to block and report a phishing sender. Report in the compact status format from shield-attack-now (one line per step, marked ✅ complete, ⏳ pending, or ❌ failed); no separate message per step. Account-level blocks have no API, so do them in your own browser.
+Run this right after the weekly Junk check when Attack Mode is on, or whenever the owner asks to block and report a phishing or spam sender. Report in the compact status format from shield-attack-now (one line per step, marked ✅ complete, ⏳ pending, or ❌ failed); no separate message per step. Account-level blocks have no API, so do them in your own browser.
 
 ## Inputs
-- The new phishing sender domains cleared to act on (in Review first, only the ones the owner checked). For freemail senders, use the full addresses instead.
+- The new phishing and cold-junk sender domains cleared to act on (in Review first, only the ones the owner checked). For freemail senders, use the full addresses instead.
 - Which mailboxes the owner has connected.
 - Each domain's registrar, from RDAP (https://rdap.org/domain/<domain>), and whether it takes abuse reports by email or only through a web form.
 - The anonymized evidence file made by the scammer-abuse-reports skill.
 
 ## Steps
-1. **Microsoft 365 business tenant** (only when the owner is an admin): open https://security.microsoft.com/tenantAllowBlockList, go to Domains & addresses, and choose Add. Enter each domain, set Block and never expire, and add the note "Phishing / brand impersonation spam". Save, then reload the page and confirm each entry is there.
+1. **Microsoft 365 business tenant** (only when the owner is an admin): open https://security.microsoft.com/tenantAllowBlockList, go to Domains & addresses, and choose Add. Enter each domain, set Block and never expire, and add the note "Phishing / brand impersonation spam" or "Unsolicited spam". Save, then reload the page and confirm each entry is there.
    - A block marks mail as high-confidence spam, and the tenant's anti-spam policy decides where that mail goes: Junk by default, or Quarantine if the policy is set that way. Tell the owner which applies.
 2. **Outlook.com personal**: open https://outlook.live.com/mail/0/options/mail/junkEmail and add each entry under Blocked senders and domains. Save, then reload and confirm.
 3. **Gmail**: no browser step is needed. Use the Gmail connector to create a filter, "from: <domain>", that deletes the matching mail, and confirm the filter is listed.
-4. **Registrars that take web forms only** (for example Name.com at https://www.name.com/abuse):
+4. **Registrars and mail providers that take web forms only** (for example Name.com at https://www.name.com/abuse, Google's Gmail abuse form, and the Google Cloud abuse form at https://support.google.com/code/contact/cloud_platform_report). File every one; never leave a reachable form unfiled:
    - Fill in the reporter name and contact email the owner chose at setup. Never use the owner's real name or personal address, and upload no files.
-   - Choose "Phishing" or "Sending unsolicited emails".
-   - In the description, include: the time sent (UTC), the From address and display name, the brand being impersonated, the outbound IP, the linked domains, and whether DKIM signed the mail. Ask the registrar to suspend the domain, offer full headers on request, and ask them not to share the reporter's details with the registrant.
+   - Choose "Phishing" or "Sending unsolicited emails" (spam) to match what was sent.
+   - For Google forms, use a browser window that isn't signed in to any Google account, so the owner's account isn't attached to the report.
+   - In the description, include: the time sent (UTC), the From address and display name, the brand being impersonated (or what the spam pitches), the outbound IP, the linked domains, and whether DKIM signed the mail. Ask the registrar to suspend the domain, offer full headers on request, and ask them not to share the reporter's details with the registrant.
    - Complete any Cloudflare or Turnstile check yourself. Record the confirmation text and the ticket number.
-5. **Report**: fold the results into the one final status report from shield-attack-now: per domain, one line each for the account block lists and the registrar report (with ticket number), marked ✅ or ❌ with the page error in a few words.
+5. **Report**: fold the results into the one final status report from shield-attack-now: per domain, one line each for the account block lists and each provider and registrar report (with ticket number, or the confirmation text when there's none), marked ✅ or ❌ with the page error in a few words.
 
 ## Never
 - Don't open links or attachments in the phishing mail.

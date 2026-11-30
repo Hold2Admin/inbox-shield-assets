@@ -19,7 +19,8 @@ The Report Phishing button mostly trains the recipient's own filter. The senders
 
 ## 4. Pick the right recipients
 - Microsoft 365 senders: email phish@office365.microsoft.com with the .eml files attached.
-- Gmail and Google Workspace senders: use Google's abuse forms, the Gmail abuse form for consumer accounts and the Workspace abuse form for custom domains.
+- Gmail and Google senders: use Google's abuse web forms, filed in the browser with the shield-phishing-browser-blocks skill. Use the Gmail abuse form for @gmail.com senders. When the mail came from a Google Cloud IP or through smtp-relay.gmail.com, use the Google Cloud abuse form (support.google.com/code/contact/cloud_platform_report). Google has no public abuse form for custom Workspace domains, so for those, report to the registrar and the Google Cloud form when it applies.
+- Report cold or unsolicited junk senders the same way as phishing: to the sending provider and the registrar, as spam.
 - Registrars, from RDAP. Namecheap's abuse@ email inbox works. Name.com's abuse@ inbox is not monitored, so use their web form at name.com/abuse; it takes image uploads only, so describe the evidence and offer full headers on request. Cloudflare registrar uses registrar-abuse@cloudflare.com.
 
 ## 5. Draft, approve, send
