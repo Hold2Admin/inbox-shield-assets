@@ -1,9 +1,10 @@
 {
  "template": "Inbox Shield",
- "latest_version": 15,
+ "latest_version": 16,
  "template_url": "https://x.ai/bot/5BvN24GDll7Wca4TxfG1G",
  "updated": "2026-11-30",
  "changes": {
+  "16": "Weekly automatic update check (turn off with \"stop update checks\").",
   "15": "Check for updates (delta check).",
   "14": "Attack now on demand.",
   "13": "Attack Mode Review first (default) or Automatic; known-contact safeguard.",
@@ -14,9 +15,9 @@
   {
    "type": "skill",
    "name": "shield-getting-started",
-   "version": 15,
-   "what_changed": "Setup now offers Attack Mode Review first or Automatic, mentions \"attack now\" and \"check for updates\".",
-   "marker": "check for updates",
+   "version": 16,
+   "what_changed": "Setup offers Attack Mode Review first or Automatic, \"attack now\", and turns on the weekly update check.",
+   "marker": "Update check: ON",
    "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/skill-shield-getting-started.txt"
   },
   {
@@ -46,9 +47,9 @@
   {
    "type": "skill",
    "name": "shield-update-check",
-   "version": 15,
-   "what_changed": "New: \"check for updates\" compares this bot to the latest Inbox Shield and installs only what you approve.",
-   "marker": "delta check",
+   "version": 16,
+   "what_changed": "Checks for updates by itself every week and only asks you when something is new; you approve or skip each change. Say \"check for updates\" any time.",
+   "marker": "stop update checks",
    "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/skill-shield-update-check.txt"
   },
   {
@@ -132,6 +133,15 @@
    "version": 13,
    "what_changed": "Choose Review first (approve each block) or Automatic. Only matters if Attack Mode is ON.",
    "ask": "Attack Mode: Review first (I show you each new phishing sender and you tap yes before I block and report it) or Automatic (I block and report without asking)? I recommend Review first."
+  },
+  {
+   "type": "routine",
+   "name": "weekly-update-check",
+   "version": 16,
+   "schedule": "0 10 * * 3",
+   "what_changed": "New: weekly automatic check for Inbox Shield updates; messages you only when something is new.",
+   "marker": "Weekly automatic Inbox Shield update check",
+   "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/routine-weekly-update-check.txt"
   }
  ]
 }
