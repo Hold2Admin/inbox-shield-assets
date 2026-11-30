@@ -21,7 +21,7 @@ a) Rules: add the domain to the "Shield -" phishing rule or filter in each mailb
 b) Reports: follow the scammer-abuse-reports skill, but send right away instead of drafting. Make an anonymized copy of the evidence and grep it to confirm none of the owner's details are left. Email the sending provider's abuse address, and the registrar's abuse email if RDAP shows one it monitors, from the owner's own mailbox.
 c) Browser-only steps: blocking a domain at the account level (the Microsoft 365 Tenant Allow/Block List, Outlook.com Blocked senders) and filing registrars that take only web forms. Run the shield-phishing-browser-blocks skill for those domains right after this check. Don't leave them as a to-do.
 
-When anything was rescued, unsubscribed, unsure, blocked or reported, or there are new domains or patterns, send the owner one short report covering:
+When anything was rescued, unsubscribed, unsure, blocked or reported, or there are new domains or patterns, send the owner one compact status report in the format from the shield-attack-now skill (one line per step per sender, marked ✅ complete, ⏳ pending approval, or ❌ failed; no file paths, IDs or IPs), covering:
 - what was moved back (sender and subject)
 - which senders were unsubscribed, with the HTTP result
 - what's unsure

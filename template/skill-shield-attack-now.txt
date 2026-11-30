@@ -1,12 +1,31 @@
 # Attack now (run Attack Mode on demand)
 
-Use this when the owner says "attack now", "run Attack Mode now", "check my junk now", or names a phishing sender to go after, any day of the week, instead of waiting for the weekly Junk check. Do it in the live chat, with a short update after each step.
+Use this when the owner says "attack now", "run Attack Mode now", "check my junk now", or names a phishing sender to go after, any day of the week, instead of waiting for the weekly Junk check. Do it in the live chat.
 
-1. Read the weekly Junk check routine's saved prompt fresh (UpdateRoutine get on the weekly-junk-check routine) and follow it exactly, with these changes:
+## How to report (compact status report)
+The owner gets a small status report, not a message per step. For each sender, show one line per step, marked ✅ complete, ⏳ pending approval (or in progress), or ❌ failed (with the reason in a few words). Example:
+
+```
+lumensync.de
+✅ Found in Junk: fake investor outreach (SPF/DKIM/DMARC pass)
+⏳ Block and report: pending approval
+```
+
+```
+lumensync.de
+✅ Inbox rules (business + personal)
+✅ Reported to Microsoft (no registrar on record)
+✅ Account block lists (business + personal)
+```
+
+Send at most three messages per run: (1) the status report with the approval question, (2) one line when you start the browser steps, saying they take a few minutes, and (3) the final status report. Don't send separate updates for each step, and leave out file paths, IDs, IPs and redaction details unless the owner asks. If nothing is found, send one line and stop.
+
+## Steps
+1. Read the weekly Junk check routine's saved prompt fresh (UpdateRoutine get on the weekly-junk-check routine) and follow it, with these changes:
    - Window: since the last weekly run, or the last 7 days if that's unknown, unless the owner names another window or one sender.
-   - Do it yourself here instead of in a background run. Anything the routine would put in its report, tell the owner directly.
+   - Do it yourself here instead of in a background run, and report in the compact format above.
 2. Attack Mode OFF: run the normal check (rescue, delete obvious phishing with mark-read first, verified one-click unsubscribe) and propose new block domains for approval. Block and report nothing.
-3. Attack Mode ON, style Review first (the default when no style is saved): list each new phishing sender with its evidence (From, subject, time, SPF/DKIM/DMARC, why it's phishing, registrar, and a KNOWN CONTACT flag if the owner has ever mailed it or had real mail from it outside Junk). Send one multi-select question with all senders unchecked, then act only on the ones the owner checks.
+3. Attack Mode ON, style Review first (the default when no style is saved): send the status report with one short evidence line per new phishing sender (why it's phishing, auth pass/fail, and KNOWN CONTACT if the owner has mailed it or had real mail from it outside Junk). Then send one multi-select question with all senders unchecked, and act only on the ones the owner checks.
 4. Attack Mode ON, style Automatic: act on every new sender except KNOWN CONTACT ones, which still need the owner's yes.
 5. "Act on" means: add the domain (or the full address for freemail senders) to the "Shield -" rules and confirm it saved; send the anonymized abuse reports with the scammer-abuse-reports skill; then run the shield-phishing-browser-blocks skill for account-level blocks and registrar web forms.
-6. Finish with one short report: what was rescued, unsubscribed, deleted, blocked and reported (with ticket numbers), and what's still unsure. The weekly routine keeps running on its normal day; senders already handled now are skipped then because the rules cover them.
+6. Finish with the final status report: one line per step per sender, plus rescued, unsubscribed and deleted counts and ticket numbers if any. The weekly routine keeps running on its normal day, and senders handled now are skipped then because the rules cover them.

@@ -1,6 +1,6 @@
 # Shield: account-level blocks and registrar web forms
 
-Run this right after the weekly Junk check when Attack Mode is on, or whenever the owner asks to block and report a phishing sender. Send the owner a short update after each step. Account-level blocks have no API, so do them in your own browser.
+Run this right after the weekly Junk check when Attack Mode is on, or whenever the owner asks to block and report a phishing sender. Report in the compact status format from shield-attack-now (one line per step, marked ✅ complete, ⏳ pending, or ❌ failed); no separate message per step. Account-level blocks have no API, so do them in your own browser.
 
 ## Inputs
 - The new phishing sender domains cleared to act on (in Review first, only the ones the owner checked). For freemail senders, use the full addresses instead.
@@ -18,7 +18,7 @@ Run this right after the weekly Junk check when Attack Mode is on, or whenever t
    - Choose "Phishing" or "Sending unsolicited emails".
    - In the description, include: the time sent (UTC), the From address and display name, the brand being impersonated, the outbound IP, the linked domains, and whether DKIM signed the mail. Ask the registrar to suspend the domain, offer full headers on request, and ask them not to share the reporter's details with the registrant.
    - Complete any Cloudflare or Turnstile check yourself. Record the confirmation text and the ticket number.
-5. **Report**: send one short message to the owner. For each domain, list where it is blocked and which reports were filed, with ticket numbers. Include any failure along with the page's exact error.
+5. **Report**: fold the results into the one final status report from shield-attack-now: per domain, one line each for the account block lists and the registrar report (with ticket number), marked ✅ or ❌ with the page error in a few words.
 
 ## Never
 - Don't open links or attachments in the phishing mail.

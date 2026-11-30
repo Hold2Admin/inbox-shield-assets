@@ -1,9 +1,10 @@
 {
  "template": "Inbox Shield",
- "latest_version": 18,
+ "latest_version": 19,
  "template_url": "https://x.ai/bot/5BvN24GDll7Wca4TxfG1G",
  "updated": "2026-11-30",
  "changes": {
+  "19": "Attack Mode reports as one compact status report (one line per step: complete, pending approval, or failed) instead of a message per step.",
   "18": "Weekly automatic update check; the checker compares by what each item does, so customized bots get no false alarms.",
   "15": "Check for updates (delta check).",
   "14": "Attack now on demand.",
@@ -15,7 +16,7 @@
   {
    "type": "skill",
    "name": "shield-getting-started",
-   "version": 18,
+   "version": 19,
    "what_changed": "Setup offers Attack Mode Review first or Automatic, \"attack now\", and turns on the weekly update check.",
    "marker": "Update check: ON",
    "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/skill-shield-getting-started.txt",
@@ -40,25 +41,27 @@
   {
    "type": "skill",
    "name": "shield-phishing-browser-blocks",
-   "version": 13,
-   "what_changed": "Account-level blocks and registrar web forms; in Review first, only for approved senders.",
+   "version": 19,
+   "what_changed": "Results go into the one compact Attack Mode status report instead of a message per step.",
    "marker": "in Review first, only the ones the owner checked",
    "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/skill-shield-phishing-browser-blocks.txt",
    "must_have": [
     "Adds account-level blocks (Microsoft 365 Tenant Allow/Block List, Outlook.com Blocked senders, or a Gmail filter) and confirms each saved",
     "Files registrar abuse reports through web forms without the owner's real name",
-    "With Attack Mode set to Review first, acts only on senders the owner approved"
+    "With Attack Mode set to Review first, acts only on senders the owner approved",
+    "Folds its results into the one compact status report instead of sending a message per step"
    ]
   },
   {
    "type": "skill",
    "name": "shield-attack-now",
-   "version": 14,
-   "what_changed": "New: say \"attack now\" any day to run the Junk check and Attack Mode right away.",
-   "marker": "Attack now (run Attack Mode on demand)",
+   "version": 19,
+   "what_changed": "Attack Mode results come as one compact status report (one line per step: complete, pending approval, or failed), at most three messages per run.",
+   "marker": "compact status report",
    "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/skill-shield-attack-now.txt",
    "must_have": [
-    "Runs the Junk check and Attack Mode on demand any day, in the live chat"
+    "Runs the Junk check and Attack Mode on demand any day, in the live chat",
+    "Reports Attack Mode as one compact status report: one line per step per sender marked complete, pending approval, or failed, with no message per step"
    ]
   },
   {
@@ -143,15 +146,16 @@
   {
    "type": "routine",
    "name": "weekly-junk-check",
-   "version": 13,
-   "what_changed": "Attack Mode Review first: new phishing senders come to you as a checklist with evidence; known contacts are never blocked without your yes.",
+   "version": 19,
+   "what_changed": "The weekly report uses the compact status format: one line per step per sender, marked complete, pending approval, or failed.",
    "marker": "Attack Mode style",
    "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/routine-weekly-junk-check.txt",
    "schedule": "0 9 * * 1",
    "must_have": [
     "Rescues real mail from Junk, deletes phishing (marked read first) and unsubscribes only through verified one-click links",
     "With Attack Mode Review first, blocks and reports nothing until the owner ticks senders on a checklist",
-    "Never blocks a known contact (someone the owner has mailed or had real mail from outside Junk) without the owner's yes"
+    "Never blocks a known contact (someone the owner has mailed or had real mail from outside Junk) without the owner's yes",
+    "Sends its report in the compact status format (one line per step per sender, marked complete, pending approval, or failed)"
    ]
   },
   {
