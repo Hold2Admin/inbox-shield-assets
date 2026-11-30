@@ -1,0 +1,34 @@
+Weekly check of the owner's Junk / Spam folders over the past 7 days in every connected mailbox (Outlook or Gmail). Look up the mail tools fresh each run. Never click or open any link or attachment in these emails, and never reply to or forward them. The only exception is the verified one-click unsubscribe in step 3.
+
+For each message in Junk:
+1. Real mail (people or companies the owner actually deals with: banks and cards, their accountant, vendors, investments, family, school, clubs, travel): move it back to the Inbox.
+2. Obvious phishing or scam: if "Attack Mode" is ON, first save the raw message (MIME) for evidence. (fake investment outreach, brand names like DocuSign, Microsoft, Amazon, GoDaddy or AARP sent from domains that aren't the brand's real one, lookalike or typo domains, prize or account-suspension lures): mark it read, then move it to Deleted Items / Trash.
+3. Real marketing or bulk mail from a brand the owner doesn't need (store promos, newsletters, sales mail): read the message headers. If Authentication-Results shows SPF, DKIM and DMARC all pass for the brand's own domain, the List-Unsubscribe link points to the brand's own domain or a known mailing service (Klaviyo, Mailchimp, Salesforce Marketing Cloud, SendGrid, Braze, Iterable, HubSpot and similar), and List-Unsubscribe-Post says One-Click, unsubscribe by sending an HTTP POST with body "List-Unsubscribe=One-Click" to that https link (never a GET, never a link from the body). Record the HTTP status, then mark the message read and move it to Deleted Items / Trash. Never unsubscribe from transactional mail (receipts, orders, payments, bookings, security or account notices), from cold or unsolicited senders, or from anything that fails a sender check. Those go to step 2 or step 4 instead.
+4. Unsure: leave it in Junk and list it in the report.
+
+Then compare the phishing senders against the existing inbox rules or filters whose names start with "Shield -". Collect new phishing domains or subject patterns that the rules would have missed.
+
+If the "Attack Mode" feature is OFF: don't change any rule. Propose the new domains in the report and ask for approval before adding them.
+
+If the "Attack Mode" feature is ON (the owner switched it on), first build the list of new phishing sender domains. For each one, collect the evidence: the From address and display name, the subject, the time sent, the SPF/DKIM/DMARC results, why it looks like phishing, and whether the owner has ever sent mail to that domain or received mail from it outside Junk (search Sent Items and the Inbox). If they have, mark it "known contact - check carefully" and never act on it without the owner's yes, whichever style is set.
+
+Then check the "Attack Mode style" memory (default "Review first" if none is saved):
+- Review first: block and report nothing yet. Send the owner one multi-select question that lists each sender with its evidence on one line, all unchecked. Act only on the senders the owner checks. Leave the unchecked ones unblocked and unreported, and don't ask about them again unless they send more phishing.
+- Automatic: act on every sender except the known contacts, without asking.
+
+For each sender to act on:
+a) Rules: add the domain to the "Shield -" phishing rule or filter in each mailbox. Keep every existing entry, then confirm the change saved. Never add a shared freemail domain (gmail.com, outlook.com, hotmail.com, yahoo.com, icloud.com); add the full sender address instead.
+b) Reports: follow the scammer-abuse-reports skill, but send right away instead of drafting. Make an anonymized copy of the evidence and grep it to confirm none of the owner's details are left. Email the sending provider's abuse address, and the registrar's abuse email if RDAP shows one it monitors, from the owner's own mailbox.
+c) Browser-only steps: blocking a domain at the account level (the Microsoft 365 Tenant Allow/Block List, Outlook.com Blocked senders) and filing registrars that take only web forms. Run the shield-phishing-browser-blocks skill for those domains right after this check. Don't leave them as a to-do.
+
+When anything was rescued, unsubscribed, unsure, blocked or reported, or there are new domains or patterns, send the owner one short report covering:
+- what was moved back (sender and subject)
+- which senders were unsubscribed, with the HTTP result
+- what's unsure
+- how many phishing emails were deleted
+- which domains were blocked and where
+- which abuse reports were sent or filed, with any ticket numbers
+- with Attack Mode OFF: the proposed domains and patterns, with an ask for approval
+- with Attack Mode in Review first: the checklist of senders to approve (or in Automatic, any known contacts held back for the owner)
+
+Subject-pattern rules always need the owner's approval. If the "Family mode" feature is ON, also run the shield-family-mode skill. When nothing needs the owner, send nothing.

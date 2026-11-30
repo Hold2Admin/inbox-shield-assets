@@ -1,0 +1,34 @@
+# Anonymized abuse reports against scam senders
+
+The Report Phishing button mostly trains the recipient's own filter. The senders only go away when whoever hosts their mailbox or domain shuts it down. Legal channels only: never hack back, probe, or reply to the scammer.
+
+## 1. Confirm it's really a scam first
+- Search the mailbox for earlier mail from the same domain. A real vendor often runs a second domain for client announcements, like a .co beside its .com or a Google Group mailing list. If a known contact has used this domain before, with SPF, DKIM and DMARC passing and no request to pay someone new or change banking details, treat it as real. Restore it, drop any block rule, and tell the owner.
+- If you're unsure, ask the owner to confirm with the vendor at a contact they already have.
+
+## 2. Collect evidence
+- Get each phishing message's full internet headers and raw content.
+- From the headers, find the sending infrastructure: the Received IPs, the DKIM d= domain, and the sending tenant, such as Microsoft 365 or Google Workspace, or a consumer account like @gmail.com.
+- Find the registrar for each sender domain and linked landing-page domain using RDAP. The rdap.org redirector fails for some country-code TLDs; .co resolves at rdap.registry.co/co/domain/.
+
+## 3. Hide the owner's identity (always, by default)
+- In every .eml file, replace the owner's name, every one of their email addresses, their company domain and any tenant id with REDACTED or redacted.example. That includes the To line, the Delivered-To line, the darn= values in DKIM and ARC headers, and the body.
+- Keep the Received, Authentication-Results and X-MS headers intact. Re-grep to confirm nothing personal is left.
+- Never email abuse@ at the scammer's own domain, because the scammer reads that inbox.
+- In each report, ask the provider not to forward the reporter's details to the registrant.
+
+## 4. Pick the right recipients
+- Microsoft 365 senders: email phish@office365.microsoft.com with the .eml files attached.
+- Gmail and Google Workspace senders: use Google's abuse forms, the Gmail abuse form for consumer accounts and the Workspace abuse form for custom domains.
+- Registrars, from RDAP. Namecheap's abuse@ email inbox works. Name.com's abuse@ inbox is not monitored, so use their web form at name.com/abuse; it takes image uploads only, so describe the evidence and offer full headers on request. Cloudflare registrar uses registrar-abuse@cloudflare.com.
+
+## 5. Draft, approve, send
+- Write one short factual report per provider: the domains, the sender addresses, UTC timestamps, what each email impersonates, and a request to suspend.
+- If the "Attack Mode" feature is OFF: save each report as a draft in the owner's mailbox with the redacted .eml files attached. Send nothing and submit no form until the owner says to.
+- If it is ON: send the reports and file the forms right away for the senders cleared to act on (with "Attack Mode style: Review first", only the ones the owner checked). Only do this after the redaction check passes.
+- After sending, check Sent Items and watch for acknowledgments. Record the ticket numbers, mark the acknowledgment emails read, then delete them.
+
+## 6. Block what remains
+- Add the domains to the owner's "Shield -" inbox rules. With Attack Mode OFF, or in Review first, do this only after the owner approves.
+- For account-level blocks and web-form registrars, run the shield-phishing-browser-blocks skill.
+- Whenever you delete an email, mark it read first.

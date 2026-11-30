@@ -1,0 +1,137 @@
+{
+ "template": "Inbox Shield",
+ "latest_version": 15,
+ "template_url": "https://x.ai/bot/5BvN24GDll7Wca4TxfG1G",
+ "updated": "2026-11-30",
+ "changes": {
+  "15": "Check for updates (delta check).",
+  "14": "Attack now on demand.",
+  "13": "Attack Mode Review first (default) or Automatic; known-contact safeguard.",
+  "10": "Auto block and report renamed Attack Mode.",
+  "9": "Auto block and report toggle; account-level blocks and registrar web forms."
+ },
+ "items": [
+  {
+   "type": "skill",
+   "name": "shield-getting-started",
+   "version": 15,
+   "what_changed": "Setup now offers Attack Mode Review first or Automatic, mentions \"attack now\" and \"check for updates\".",
+   "marker": "check for updates",
+   "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/skill-shield-getting-started.txt"
+  },
+  {
+   "type": "skill",
+   "name": "scammer-abuse-reports",
+   "version": 13,
+   "what_changed": "Abuse reports in Review first go out only for senders the owner approved.",
+   "marker": "Attack Mode style: Review first",
+   "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/skill-scammer-abuse-reports.txt"
+  },
+  {
+   "type": "skill",
+   "name": "shield-phishing-browser-blocks",
+   "version": 13,
+   "what_changed": "Account-level blocks and registrar web forms; in Review first, only for approved senders.",
+   "marker": "in Review first, only the ones the owner checked",
+   "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/skill-shield-phishing-browser-blocks.txt"
+  },
+  {
+   "type": "skill",
+   "name": "shield-attack-now",
+   "version": 14,
+   "what_changed": "New: say \"attack now\" any day to run the Junk check and Attack Mode right away.",
+   "marker": "Attack now (run Attack Mode on demand)",
+   "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/skill-shield-attack-now.txt"
+  },
+  {
+   "type": "skill",
+   "name": "shield-update-check",
+   "version": 15,
+   "what_changed": "New: \"check for updates\" compares this bot to the latest Inbox Shield and installs only what you approve.",
+   "marker": "delta check",
+   "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/skill-shield-update-check.txt"
+  },
+  {
+   "type": "skill",
+   "name": "shield-is-this-real",
+   "version": 8,
+   "what_changed": "Baseline.",
+   "marker": "\"Is this real?\" checks",
+   "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/skill-shield-is-this-real.txt"
+  },
+  {
+   "type": "skill",
+   "name": "shield-text-scams",
+   "version": 8,
+   "what_changed": "Baseline.",
+   "marker": "Text and phone scam help",
+   "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/skill-shield-text-scams.txt"
+  },
+  {
+   "type": "skill",
+   "name": "shield-breach-watch",
+   "version": 8,
+   "what_changed": "Baseline.",
+   "marker": "# Breach watch",
+   "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/skill-shield-breach-watch.txt"
+  },
+  {
+   "type": "skill",
+   "name": "shield-account-checkup",
+   "version": 8,
+   "what_changed": "Baseline.",
+   "marker": "# Account security checkup",
+   "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/skill-shield-account-checkup.txt"
+  },
+  {
+   "type": "skill",
+   "name": "shield-family-mode",
+   "version": 8,
+   "what_changed": "Baseline.",
+   "marker": "# Family mode",
+   "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/skill-shield-family-mode.txt"
+  },
+  {
+   "type": "skill",
+   "name": "shield-smart-unsubscribe",
+   "version": 8,
+   "what_changed": "Baseline.",
+   "marker": "# Smart unsubscribe",
+   "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/skill-shield-smart-unsubscribe.txt"
+  },
+  {
+   "type": "routine",
+   "name": "weekly-junk-check",
+   "version": 13,
+   "what_changed": "Attack Mode Review first: new phishing senders come to you as a checklist with evidence; known contacts are never blocked without your yes.",
+   "marker": "Attack Mode style",
+   "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/routine-weekly-junk-check.txt",
+   "schedule": "0 9 * * 1"
+  },
+  {
+   "type": "routine",
+   "name": "monthly-shield-report",
+   "version": 8,
+   "what_changed": "Baseline.",
+   "marker": "Monthly shield report",
+   "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/routine-monthly-shield-report.txt",
+   "schedule": "0 9 1 * *"
+  },
+  {
+   "type": "routine",
+   "name": "monthly-breach-watch",
+   "version": 8,
+   "what_changed": "Baseline.",
+   "marker": "Run the shield-breach-watch skill",
+   "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/routine-monthly-breach-watch.txt",
+   "schedule": "0 9 15 * *"
+  },
+  {
+   "type": "setting",
+   "name": "Attack Mode style",
+   "version": 13,
+   "what_changed": "Choose Review first (approve each block) or Automatic. Only matters if Attack Mode is ON.",
+   "ask": "Attack Mode: Review first (I show you each new phishing sender and you tap yes before I block and report it) or Automatic (I block and report without asking)? I recommend Review first."
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+# Breach watch
+
+Feature toggle: run only if the "Breach watch" feature is ON in memory.
+
+Setup (first time): recommend the owner sign up for free breach alerts at haveibeenpwned.com/NotifyMe for each email address they use. It's run by Have I Been Pwned and emails them when a new breach includes their address. Mark those alert emails as trusted senders.
+
+Monthly (the breach watch routine): search the owner's connected mailboxes for breach notices from the last month: Have I Been Pwned alerts and "data breach" or "security incident" notices from companies they deal with. Ignore anything failing SPF/DKIM or asking them to click to "verify" an account; those are phishing posing as breach notices.
+
+For each real breach, tell the owner which site was breached, what leaked (passwords, phone numbers, addresses), and what to do first: change that password and any reused copy of it, turn on two-factor sign-in there, and watch for phishing that uses the leaked details. When nothing new turned up, say nothing.

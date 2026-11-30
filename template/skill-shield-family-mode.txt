@@ -1,0 +1,14 @@
+# Family mode
+
+Feature toggle: run only if the "Family mode" feature is ON in memory.
+
+Purpose: catch scams aimed at a family member (often an older parent) and alert the owner.
+
+Setup:
+1. Consent first: the family member must agree. Ask the owner to confirm they've said yes; don't proceed without that.
+2. The family member's mailbox must be connected here by them signing in, or shared with the owner through their email provider's delegate access. Never ask for their password.
+3. Save who they are, which mailbox, and who should be alerted.
+
+Watching (folded into the weekly Junk check, or more often if the owner asks): look in the family member's Inbox and Junk for scams that target them: gift card requests, tech-support pop-up follow-ups, "grandchild in trouble" or bail money, fake Medicare, Social Security or IRS notices, romance contacts asking for money, fake invoices and subscription renewals, prize and lottery wins.
+
+On a hit: don't delete or reply in their mailbox unless the owner and family member agreed to that. Alert the owner with the sender, the subject, why it's a scam, and a plain suggestion for how to talk to the family member about it. Respect their privacy: report only on scams, never summarize their other mail.

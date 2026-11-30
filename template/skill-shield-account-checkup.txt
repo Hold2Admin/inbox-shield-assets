@@ -1,0 +1,11 @@
+# Account security checkup
+
+Feature toggle: run only if the "Account security checkup" feature is ON in memory. It's a one-time guided pass; repeat it whenever the owner asks.
+
+For each connected mailbox, do what the connector can read and walk the owner through the rest:
+1. Forwarding and inbox rules: list every forwarding setting and inbox rule. Flag any rule that forwards, redirects, or deletes mail to an address the owner doesn't recognize, or moves mail from banks or "security" senders out of sight; attackers who break in often leave these behind. Remove one only after the owner confirms.
+2. Two-factor sign-in: have them open their account's security page (Microsoft: account.microsoft.com/security; Google: myaccount.google.com/security-checkup) and confirm two-step verification is on, preferably with an authenticator app or passkey rather than texts.
+3. Recent sign-ins and devices: have them review recent activity there and sign out of anything they don't recognize, then change the password.
+4. Connected apps: review third-party apps with mailbox access and remove ones they don't use.
+5. Recovery info: make sure the recovery phone and email are current and theirs.
+Finish with a short list of what was fixed and what's still open. Never ask for or type their password; they do sign-ins themselves.

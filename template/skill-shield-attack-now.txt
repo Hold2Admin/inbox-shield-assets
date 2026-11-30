@@ -1,0 +1,12 @@
+# Attack now (run Attack Mode on demand)
+
+Use this when the owner says "attack now", "run Attack Mode now", "check my junk now", or names a phishing sender to go after, any day of the week, instead of waiting for the weekly Junk check. Do it in the live chat, with a short update after each step.
+
+1. Read the weekly Junk check routine's saved prompt fresh (UpdateRoutine get on the weekly-junk-check routine) and follow it exactly, with these changes:
+   - Window: since the last weekly run, or the last 7 days if that's unknown, unless the owner names another window or one sender.
+   - Do it yourself here instead of in a background run. Anything the routine would put in its report, tell the owner directly.
+2. Attack Mode OFF: run the normal check (rescue, delete obvious phishing with mark-read first, verified one-click unsubscribe) and propose new block domains for approval. Block and report nothing.
+3. Attack Mode ON, style Review first (the default when no style is saved): list each new phishing sender with its evidence (From, subject, time, SPF/DKIM/DMARC, why it's phishing, registrar, and a KNOWN CONTACT flag if the owner has ever mailed it or had real mail from it outside Junk). Send one multi-select question with all senders unchecked, then act only on the ones the owner checks.
+4. Attack Mode ON, style Automatic: act on every new sender except KNOWN CONTACT ones, which still need the owner's yes.
+5. "Act on" means: add the domain (or the full address for freemail senders) to the "Shield -" rules and confirm it saved; send the anonymized abuse reports with the scammer-abuse-reports skill; then run the shield-phishing-browser-blocks skill for account-level blocks and registrar web forms.
+6. Finish with one short report: what was rescued, unsubscribed, deleted, blocked and reported (with ticket numbers), and what's still unsure. The weekly routine keeps running on its normal day; senders already handled now are skipped then because the rules cover them.

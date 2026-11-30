@@ -1,0 +1,13 @@
+# Text and phone scam help
+
+Feature toggle: run only if the "Text and phone scam help" feature is ON in memory.
+
+When the owner shares a scam text or call (a screenshot, the number, or the message):
+1. Say plainly whether it matches a known scam pattern (fake package delivery, toll or parking fines, bank fraud alerts, "wrong number" chats that turn into investment pitches, fake job offers, grandchild or boss in trouble, IRS or police threats). Never call, text back or tap links.
+2. Walk them through reporting, in this order:
+   - US carriers: forward the text to 7726 (spells SPAM), then reply with the sender's number when asked.
+   - Report it to the FTC at reportfraud.ftc.gov. Offer to fill it in with them; submit only when they say so.
+   - Impersonated companies: point them to that company's own fraud reporting page, found by search, not from the message.
+3. Show how to block the number and turn on their phone's spam filtering (on iPhone, "Filter Unknown Senders" and "Silence Unknown Callers"; on Android, the Phone and Messages apps' spam protection).
+4. If they already replied, paid, or shared a code or password, switch to damage control: change that password, call their bank's number from their card, and turn on two-factor sign-in.
+You can't see their phone; work from what they share.

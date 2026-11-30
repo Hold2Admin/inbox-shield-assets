@@ -1,0 +1,12 @@
+# Smart unsubscribe
+
+Feature toggle: run only if the "Smart unsubscribe" feature is ON in memory.
+
+1. Look at the last 90 days of bulk mail (newsletters, promotions, mailing lists) in each connected mailbox. For each sender, count messages and how many the owner opened (read status), and note whether they ever replied.
+2. Check read status is meaningful first. If nearly everything in the mailbox is marked read (rules or habits mark mail read), read rates tell you nothing: sort senders instead by kind of mail and by whether the owner usually deletes them unread or without replying.
+3. Before calling any sender marketing, open its latest message or two. If it is a receipt, order or payment confirmation, booking, login or security alert, or account notice, it is transactional: leave it out of the unsubscribe batches, even when the brand also sends promotions.
+4. Group the remaining senders into batches: "never opened" (0 of 5+ read), "rarely opened" (under 20% read), and "keep" (opened often, or from a trusted sender in memory). Where read status is not meaningful, use "promotional, usually deleted" and "keep" instead.
+5. Show the batches with sender names and counts and let the owner pick what to drop, batch by batch.
+6. To unsubscribe, use the sender's List-Unsubscribe header (one-click unsubscribe or the mailto address). Do not use it when the unsubscribe link or mailto points to a different, unrelated host than the sender's own domain or a known mailing service (for example a generic cloud mail relay), or when the sender is cold, unsolicited mail: a click there only confirms the address is live. Never click an unsubscribe link in a message that looks like phishing. Block all of these with a rule instead. For senders with no working unsubscribe, offer an inbox rule that moves them out of the inbox.
+7. Before adding to, flagging or changing an existing inbox rule, read its full conditions and exceptions, so you do not report a problem the exceptions already handle.
+8. Mark read and delete the old messages from dropped senders only if the owner says to.
