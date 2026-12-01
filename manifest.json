@@ -1,6 +1,6 @@
 {
   "template": "Inbox Shield",
-  "latest_version": 24,
+  "latest_version": 25,
   "template_url": "https://x.ai/bot/5BvN24GDll7Wca4TxfG1G",
   "updated": "2026-12-01",
   "changes": {
@@ -14,23 +14,25 @@
     "10": "Auto block and report renamed Attack Mode.",
     "9": "Auto block and report toggle; account-level blocks and registrar web forms.",
     "22": "Attach redacted full-header .txt files upfront for domain registrars and AWS Trust & Safety (avoiding .eml rejections and header follow-up requests), using UploadFile on Outlook drafts.",
-    "24": "Adds the public read-only Inbox Shield Threat Directory (https://media.hold2llc.com/inbox-shield-directory/directory.json): fetches it immediately on setup or update to offer an initial Shield rule sync, checks senders against it during Junk checks, Attack Mode, and 'Is this real?' checks, and offers owner-approved PII-redacted submissions of new verified threats to hold2+shieldsubmit@mail.grokbot.com."
+    "24": "Adds the public read-only Inbox Shield Threat Directory (https://media.hold2llc.com/inbox-shield-directory/directory.json): fetches it immediately on setup or update to offer an initial Shield rule sync, checks senders against it during Junk checks, Attack Mode, and 'Is this real?' checks, and offers owner-approved PII-redacted submissions of new verified threats to hold2+shieldsubmit@mail.grokbot.com.",
+    "25": "Adds opt-in real-time scam watch (native Gmail listener with AI classifier or Outlook event_source poll) and upgrades automatic update checks to an event-driven GitHub manifest watcher (with Wednesday 10 AM fallback)."
   },
   "items": [
     {
       "type": "skill",
       "name": "shield-getting-started",
-      "version": 24,
-      "what_changed": "Adds the public read-only Inbox Shield Threat Directory to setup (including an immediate initial Shield rule sync offer) and bumps saved Inbox Shield version memory to 24.",
+      "version": 25,
+      "what_changed": "Adds opt-in real-time scam watch (native Gmail listener + classifier or Outlook event_source poll), upgrades automatic update checks to prefer an event-driven manifest watcher (with weekly fallback), and bumps saved Inbox Shield version memory to 25.",
       "marker": "Public scam alerts",
       "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/skill-shield-getting-started.txt",
       "must_have": [
         "Offers Attack Mode with a choice of Review first (default) or Automatic and saves the choice",
         "Tells the owner they can say \"attack now\" any day",
-        "Turns on the weekly update check and tells the owner about \"check for updates\" and \"stop update checks\"",
+        "Turns on automatic update checks (preferring the event-driven manifest watcher with weekly fallback) and tells the owner about \"check for updates\" and \"stop update checks\"",
         "Describes Attack Mode as blocking and reporting phishing AND cold junk senders",
         "Offers Public scam alerts as an opt-in feature and saves the X account and drafting/handoff preference",
-        "Fetches the read-only Inbox Shield Public Threat Directory during setup to offer an initial Shield rule sync and mentions opt-in PII-redacted submissions"
+        "Fetches the read-only Inbox Shield Public Threat Directory during setup to offer an initial Shield rule sync and mentions opt-in PII-redacted submissions",
+        "Offers Real-time scam watch as an opt-in feature using a native Gmail listener with classifier or Outlook event_source poll"
       ]
     },
     {
@@ -97,14 +99,14 @@
     {
       "type": "skill",
       "name": "shield-update-check",
-      "version": 24,
-      "what_changed": "After installing updates that use the public Inbox Shield Threat Directory, fetches directory.json immediately and offers to sync missing verified domains into the owner's Shield rules.",
+      "version": 25,
+      "what_changed": "Prefers a public web event_source watcher on manifest.json (/json/sha diff) for automatic update checks, falling back to the Wednesday 10 AM weekly schedule if the 5-page cap is full or dry-run fails.",
       "marker": "Compare by what each item does",
       "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/skill-shield-update-check.txt",
       "must_have": [
         "Compares by what each item does, not exact wording",
         "Remembers skipped items",
-        "Keeps a weekly automatic update check that can be turned off with \"stop update checks\"",
+        "Keeps an automatic update check (preferring the event-driven manifest.json watcher with Wednesday 10 AM fallback) that can be turned off with \"stop update checks\"",
         "After installing updates that use the Inbox Shield Public Threat Directory, fetches directory.json immediately and offers an initial Shield rule sync"
       ]
     },
@@ -231,13 +233,13 @@
     {
       "type": "routine",
       "name": "weekly-update-check",
-      "version": 18,
+      "version": 25,
       "schedule": "0 10 * * 3",
-      "what_changed": "New: weekly automatic check for Inbox Shield updates; messages you only when something is new.",
+      "what_changed": "Updated wording for event-driven automatic update checks (manifest.json /json/sha watcher with Wednesday 10 AM fallback).",
       "marker": "by what each item does",
       "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/routine-weekly-update-check.txt",
       "must_have": [
-        "Checks weekly for a newer Inbox Shield and messages the owner only when something new needs approval"
+        "Checks automatically for a newer Inbox Shield (via event trigger or weekly fallback) and messages the owner only when something new needs approval"
       ]
     }
   ]
