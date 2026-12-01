@@ -28,7 +28,6 @@ Send at most three messages per run: (1) the status report with the approval que
 1. Read the weekly Junk check routine's saved prompt fresh (UpdateRoutine get on the weekly-junk-check routine) and follow it, with these changes:
    - Window: since the last weekly run, or the last 7 days if that's unknown, unless the owner names another window or one sender.
    - Check the Inboxes too, not only Junk. Spam that got past the filter counts.
-   - Fetch https://media.hold2llc.com/inbox-shield-directory/directory.json (read-only) and flag any sender domain or IP already listed in the Inbox Shield Public Threat Directory on its evidence line.
    - Do it yourself here instead of in a background run, and report in the compact format above.
 2. Attack Mode OFF: run the normal check (rescue real mail; delete phishing and cold junk, marking each read first; do the verified one-click unsubscribe) and propose new block domains for approval. Block and report nothing.
 3. Attack Mode ON, style Review first (the default when no style is saved): send the status report with one short evidence line for each new phishing or junk sender (what it is, auth pass/fail, and KNOWN CONTACT if the owner has mailed it or had real mail from it outside Junk). Then send one multi-select question with all senders unchecked, and act only on the ones the owner checks.
@@ -38,6 +37,5 @@ Send at most three messages per run: (1) the status report with the approval que
    - Send anonymized abuse reports with the scammer-abuse-reports skill to every channel that reaches the sender: the sending mail provider (Microsoft, Google and so on, including web-form-only providers) and the registrar.
    - Run the shield-phishing-browser-blocks skill for the account-level blocks and any web forms.
    - A report that needs a browser form gets filed in the browser. It's never left as "not filed." Mark a step ❌ only when the provider actually has no channel or the form failed, and say which.
-   - If a confirmed non-freemail domain is not yet in https://media.hold2llc.com/inbox-shield-directory/directory.json, offer to submit its PII-redacted full-header `.txt` copy to `hold2+shieldsubmit@mail.grokbot.com` (only with the owner's approval) so it can be vetted for the public directory.
    - If Public Scam Alerts is ON and the sender is a **real malicious scammer** (phishing, brand spoofing, credential theft, BEC, fake invoices — not ordinary cold outreach), run the shield-public-scam-alert skill to prepare a fresh 🚨 public X alert with verified details and a graphic for the owner's approval before posting.
 6. Finish with the final status report: one line per step per sender, plus rescued, unsubscribed and deleted counts and any ticket numbers. The weekly routine keeps running on its normal day, and senders handled now are skipped then because the rules cover them.

@@ -1,8 +1,8 @@
 {
   "template": "Inbox Shield",
-  "latest_version": 23,
+  "latest_version": 22,
   "template_url": "https://x.ai/bot/5BvN24GDll7Wca4TxfG1G",
-  "updated": "2026-12-01",
+  "updated": "2026-11-30",
   "changes": {
     "21": "New opt-in Public scam alerts feature: when Attack Mode catches a real malicious scammer (phishing, brand spoofing, credential theft, BEC, fake invoices), drafts a fresh \ud83d\udea8 public X alert with verified details (defanged links, zero personal info) and a scam alert graphic for your approval before posting.",
     "20": "Attack Mode goes after all spam, not only phishing: cold and unsolicited junk (recruiter blasts, cold sales, SEO and app-dev pitches, list sellers) is deleted, blocked and reported too, Inboxes are checked as well as Junk, and web-form-only reports (like Google's) are always filed.",
@@ -13,15 +13,14 @@
     "13": "Attack Mode Review first (default) or Automatic; known-contact safeguard.",
     "10": "Auto block and report renamed Attack Mode.",
     "9": "Auto block and report toggle; account-level blocks and registrar web forms.",
-    "22": "Attach redacted full-header .txt files upfront for domain registrars and AWS Trust & Safety (avoiding .eml rejections and header follow-up requests), using UploadFile on Outlook drafts.",
-    "23": "Checks senders against the public read-only Inbox Shield Threat Directory (https://media.hold2llc.com/inbox-shield-directory/directory.json) during Junk checks, Attack Mode, and 'Is this real?' checks, and offers opt-in submission of PII-redacted full headers for newly verified scammers to hold2+shieldsubmit@mail.grokbot.com."
+    "22": "Attach redacted full-header .txt files upfront for domain registrars and AWS Trust & Safety (avoiding .eml rejections and header follow-up requests), using UploadFile on Outlook drafts."
   },
   "items": [
     {
       "type": "skill",
       "name": "shield-getting-started",
-      "version": 23,
-      "what_changed": "Adds the public read-only Inbox Shield Threat Directory to the basics and bumps saved Inbox Shield version memory to 23.",
+      "version": 22,
+      "what_changed": "Bumps saved Inbox Shield version memory to 22.",
       "marker": "Public scam alerts",
       "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/skill-shield-getting-started.txt",
       "must_have": [
@@ -29,23 +28,21 @@
         "Tells the owner they can say \"attack now\" any day",
         "Turns on the weekly update check and tells the owner about \"check for updates\" and \"stop update checks\"",
         "Describes Attack Mode as blocking and reporting phishing AND cold junk senders",
-        "Offers Public scam alerts as an opt-in feature and saves the X account and drafting/handoff preference",
-        "Checks senders against the read-only Inbox Shield Public Threat Directory and mentions opt-in PII-redacted submissions"
+        "Offers Public scam alerts as an opt-in feature and saves the X account and drafting/handoff preference"
       ]
     },
     {
       "type": "skill",
       "name": "scammer-abuse-reports",
-      "version": 23,
-      "what_changed": "Checks sender domain/IP against the public Inbox Shield Threat Directory and offers opt-in PII-redacted submission to hold2+shieldsubmit@mail.grokbot.com for newly verified threats.",
+      "version": 22,
+      "what_changed": "Saves and attaches redacted full-header .txt evidence upfront for domain registrars and AWS Trust & Safety (keeping .eml for Microsoft), and uploads Outlook draft attachments via UploadFile.",
       "marker": "trustandsafety@support.aws.com",
       "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/skill-scammer-abuse-reports.txt",
       "must_have": [
         "Hides the owner's name and addresses in every abuse report (redacted copy, checked before sending)",
         "Reports cold or unsolicited junk senders to the sending provider and registrar, not only phishing",
         "Uses Google's abuse web forms (Gmail, Google Cloud) for mail sent through Google",
-        "Saves and attaches a redacted plain-text .txt copy of the full headers upfront on the first report to AWS Trust & Safety (which rejects .eml) and domain registrars, keeping .eml for Microsoft, and uploads Outlook draft attachments via UploadFile",
-        "Checks the read-only Inbox Shield Public Threat Directory and offers owner-approved PII-redacted submission to hold2+shieldsubmit@mail.grokbot.com for new confirmed threats"
+        "Saves and attaches a redacted plain-text .txt copy of the full headers upfront on the first report to AWS Trust & Safety (which rejects .eml) and domain registrars, keeping .eml for Microsoft, and uploads Outlook draft attachments via UploadFile"
       ]
     },
     {
@@ -67,8 +64,8 @@
     {
       "type": "skill",
       "name": "shield-attack-now",
-      "version": 23,
-      "what_changed": "Fetches the public Inbox Shield Threat Directory to flag known threats on evidence lines and offers opt-in PII-redacted submissions for newly confirmed domains.",
+      "version": 21,
+      "what_changed": "Runs Public scam alerts for real malicious scammers (not ordinary cold spam) when the feature is ON.",
       "marker": "Attack Mode goes after every spammer",
       "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/skill-shield-attack-now.txt",
       "must_have": [
@@ -77,8 +74,7 @@
         "Treats cold or unsolicited junk like phishing: delete, block and report",
         "Checks the Inboxes as well as Junk",
         "Files reports to every channel, including web forms, and marks a step failed only when no channel exists or the form failed",
-        "Triggers shield-public-scam-alert for real malicious scammers when Public Scam Alerts is ON",
-        "Checks senders against the read-only Inbox Shield Public Threat Directory and offers owner-approved PII-redacted submission for newly confirmed non-freemail domains"
+        "Triggers shield-public-scam-alert for real malicious scammers when Public Scam Alerts is ON"
       ]
     },
     {
@@ -110,13 +106,12 @@
     {
       "type": "skill",
       "name": "shield-is-this-real",
-      "version": 23,
-      "what_changed": "Checks suspicious sender domains and IPs against the public read-only Inbox Shield Threat Directory first.",
+      "version": 8,
+      "what_changed": "Baseline.",
       "marker": "\"Is this real?\" checks",
       "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/skill-shield-is-this-real.txt",
       "must_have": [
-        "Does the job its name describes (baseline feature)",
-        "Checks the sender domain and sending IP against the read-only Inbox Shield Public Threat Directory"
+        "Does the job its name describes (baseline feature)"
       ]
     },
     {
@@ -177,8 +172,8 @@
     {
       "type": "routine",
       "name": "weekly-junk-check",
-      "version": 23,
-      "what_changed": "Fetches the public read-only Inbox Shield Threat Directory before classifying Junk senders and offers opt-in PII-redacted submissions for newly confirmed domains.",
+      "version": 21,
+      "what_changed": "Triggers Public scam alerts for real malicious scammers when the feature is ON.",
       "marker": "cold or unsolicited junk",
       "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/routine-weekly-junk-check.txt",
       "schedule": "0 9 * * 1",
@@ -189,8 +184,7 @@
         "Sends its report in the compact status format (one line per step per sender, marked complete, pending approval, or failed)",
         "Deletes cold or unsolicited junk (recruiter blasts, cold sales, SEO/app-dev pitches) as well as phishing, and includes those senders in Attack Mode",
         "Uses unsure only for mail that might be real, never for cold junk",
-        "Triggers shield-public-scam-alert for real malicious scammers (not ordinary cold spam) when Public Scam Alerts is ON",
-        "Checks senders against the read-only Inbox Shield Public Threat Directory and offers owner-approved PII-redacted submission for newly confirmed non-freemail domains"
+        "Triggers shield-public-scam-alert for real malicious scammers (not ordinary cold spam) when Public Scam Alerts is ON"
       ]
     },
     {
