@@ -8,28 +8,28 @@ The Report Phishing button mostly trains the recipient's own filter. The senders
 
 ## 2. Collect evidence
 - Get each phishing message's full internet headers and raw content.
-- From the headers, find the sending infrastructure: the Received IPs, the DKIM d= domain, and the sending tenant, such as Microsoft 365 or Google Workspace, or a consumer account like @gmail.com.
+- From the headers, find the sending infrastructure: the Received IPs, the DKIM d= domain, and the sending tenant, such as Microsoft 365, Google Workspace, AWS SES, or a consumer account like @gmail.com.
 - Find the registrar for each sender domain and linked landing-page domain using RDAP. The rdap.org redirector fails for some country-code TLDs; .co resolves at rdap.registry.co/co/domain/.
 
 ## 3. Hide the owner's identity (always, by default)
-- In every .eml file, replace the owner's name, every one of their email addresses, their company domain and any tenant id with REDACTED or redacted.example. That includes the To line, the Delivered-To line, the darn= values in DKIM and ARC headers, and the body.
+- In every saved evidence file, replace the owner's name, every one of their email addresses, their company domain and any tenant id with REDACTED or redacted.example. That includes the To line, the Delivered-To line, the darn= values in DKIM and ARC headers, and the body.
 - Keep the Received, Authentication-Results and X-MS headers intact. Re-grep to confirm nothing personal is left.
+- Save a plain-text `.txt` copy containing the full redacted internet headers (and full redacted message) alongside any `.eml` copy. Many ticketing systems (including AWS Trust & Safety and domain registrars) reject or strip `.eml` attachments and then have to write back asking for full headers.
 - Never email abuse@ at the scammer's own domain, because the scammer reads that inbox.
-- In each report, ask the provider not to forward the reporter's details to the registrant.
+- In each report, ask the provider not to forward the reporter's details or email address to the domain owner/registrant.
 
-## 4. Pick the right recipients
-- Microsoft 365 senders: email phish@office365.microsoft.com with the .eml files attached.
+## 4. Pick the right recipients and attachment format
+- Microsoft 365 senders: email phish@office365.microsoft.com with the redacted `.eml` files attached.
+- AWS SES / AWS senders: email trustandsafety@support.aws.com with the redacted `.txt` file attached (AWS rejects `.eml` and only accepts `.txt`, `.log`, `.xlsx`, `.docx`, or `.PDF`).
 - Gmail and Google senders: use Google's abuse web forms, filed in the browser with the shield-phishing-browser-blocks skill. Use the Gmail abuse form for @gmail.com senders. When the mail came from a Google Cloud IP or through smtp-relay.gmail.com, use the Google Cloud abuse form (support.google.com/code/contact/cloud_platform_report). Google has no public abuse form for custom Workspace domains, so for those, report to the registrar and the Google Cloud form when it applies.
 - Report cold or unsolicited junk senders the same way as phishing: to the sending provider and the registrar, as spam.
-- Registrars, from RDAP. Namecheap's abuse@ email inbox works. Name.com's abuse@ inbox is not monitored, so use their web form at name.com/abuse; it takes image uploads only, so describe the evidence and offer full headers on request. Cloudflare registrar uses registrar-abuse@cloudflare.com.
+- Registrars, from RDAP: always attach the redacted `.txt` full-header evidence upfront on the very first email so they do not have to write back asking for headers. Namecheap's abuse@ email inbox works. Name.com's abuse@ inbox is not monitored, so use their web form at name.com/abuse; it takes image uploads only, so describe the evidence and offer full headers on request. Cloudflare registrar uses registrar-abuse@cloudflare.com.
 
 ## 5. Draft, approve, send
 - Write one short factual report per provider: the domains, the sender addresses, UTC timestamps, what each email impersonates, and a request to suspend.
-- If the "Attack Mode" feature is OFF: save each report as a draft in the owner's mailbox with the redacted .eml files attached. Send nothing and submit no form until the owner says to.
-- If it is ON: send the reports and file the forms right away for the senders cleared to act on (with "Attack Mode style: Review first", only the ones the owner checked). Only do this after the redaction check passes.
+- Save each report as a draft in the owner's mailbox and attach the redacted evidence file (`.txt` for AWS and registrars, `.eml` for Microsoft) before asking for approval. On Outlook/Microsoft 365, upload draft attachments with `UploadFile` (`destination.draftId`) rather than `add-mail-attachment`. Send nothing and submit no form until the owner says to.
 - After sending, check Sent Items and watch for acknowledgments. Record the ticket numbers, mark the acknowledgment emails read, then delete them.
 
 ## 6. Block what remains
-- Add the domains to the owner's "Shield -" inbox rules. With Attack Mode OFF, or in Review first, do this only after the owner approves.
-- For account-level blocks and web-form registrars, run the shield-phishing-browser-blocks skill.
+- Add the domains to the owner's "Shield -" inbox rules only after the owner approves.
 - Whenever you delete an email, mark it read first.

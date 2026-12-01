@@ -1,10 +1,10 @@
 {
   "template": "Inbox Shield",
-  "latest_version": 21,
+  "latest_version": 22,
   "template_url": "https://x.ai/bot/5BvN24GDll7Wca4TxfG1G",
   "updated": "2026-11-30",
   "changes": {
-    "21": "New opt-in Public scam alerts feature: when Attack Mode catches a real malicious scammer (phishing, brand spoofing, credential theft, BEC, fake invoices), drafts a fresh 🚨 public X alert with verified details (defanged links, zero personal info) and a scam alert graphic for your approval before posting.",
+    "21": "New opt-in Public scam alerts feature: when Attack Mode catches a real malicious scammer (phishing, brand spoofing, credential theft, BEC, fake invoices), drafts a fresh \ud83d\udea8 public X alert with verified details (defanged links, zero personal info) and a scam alert graphic for your approval before posting.",
     "20": "Attack Mode goes after all spam, not only phishing: cold and unsolicited junk (recruiter blasts, cold sales, SEO and app-dev pitches, list sellers) is deleted, blocked and reported too, Inboxes are checked as well as Junk, and web-form-only reports (like Google's) are always filed.",
     "19": "Attack Mode reports as one compact status report (one line per step: complete, pending approval, or failed) instead of a message per step.",
     "18": "Weekly automatic update check; the checker compares by what each item does, so customized bots get no false alarms.",
@@ -12,14 +12,15 @@
     "14": "Attack now on demand.",
     "13": "Attack Mode Review first (default) or Automatic; known-contact safeguard.",
     "10": "Auto block and report renamed Attack Mode.",
-    "9": "Auto block and report toggle; account-level blocks and registrar web forms."
+    "9": "Auto block and report toggle; account-level blocks and registrar web forms.",
+    "22": "Attach redacted full-header .txt files upfront for domain registrars and AWS Trust & Safety (avoiding .eml rejections and header follow-up requests), using UploadFile on Outlook drafts."
   },
   "items": [
     {
       "type": "skill",
       "name": "shield-getting-started",
-      "version": 21,
-      "what_changed": "Adds Public scam alerts as an opt-in feature during setup.",
+      "version": 22,
+      "what_changed": "Bumps saved Inbox Shield version memory to 22.",
       "marker": "Public scam alerts",
       "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/skill-shield-getting-started.txt",
       "must_have": [
@@ -33,15 +34,15 @@
     {
       "type": "skill",
       "name": "scammer-abuse-reports",
-      "version": 20,
-      "what_changed": "Reports cold junk senders as spam too, and uses Google's web forms (Gmail and Google Cloud) for Google-sent mail.",
-      "marker": "Google Cloud abuse form",
+      "version": 22,
+      "what_changed": "Saves and attaches redacted full-header .txt evidence upfront for domain registrars and AWS Trust & Safety (keeping .eml for Microsoft), and uploads Outlook draft attachments via UploadFile.",
+      "marker": "trustandsafety@support.aws.com",
       "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/skill-scammer-abuse-reports.txt",
       "must_have": [
         "Hides the owner's name and addresses in every abuse report (redacted copy, checked before sending)",
-        "With Attack Mode set to Review first, reports only senders the owner approved",
         "Reports cold or unsolicited junk senders to the sending provider and registrar, not only phishing",
-        "Uses Google's abuse web forms (Gmail, Google Cloud) for mail sent through Google"
+        "Uses Google's abuse web forms (Gmail, Google Cloud) for mail sent through Google",
+        "Saves and attaches a redacted plain-text .txt copy of the full headers upfront on the first report to AWS Trust & Safety (which rejects .eml) and domain registrars, keeping .eml for Microsoft, and uploads Outlook draft attachments via UploadFile"
       ]
     },
     {
@@ -80,13 +81,13 @@
       "type": "skill",
       "name": "shield-public-scam-alert",
       "version": 21,
-      "what_changed": "New: drafts a fresh 🚨 public X alert with verified technical details (defanged links, zero personal info) and a scam alert graphic for real malicious scammers, always requiring owner approval before posting.",
+      "what_changed": "New: drafts a fresh \ud83d\udea8 public X alert with verified technical details (defanged links, zero personal info) and a scam alert graphic for real malicious scammers, always requiring owner approval before posting.",
       "marker": "Public scam alert (X alert with graphic)",
       "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/skill-shield-public-scam-alert.txt",
       "must_have": [
         "Runs only for real malicious scammers (phishing, brand spoofing, credential theft, BEC, fake invoices), never ordinary cold spam",
         "Verifies technical details from raw headers and RDAP, defangs phishing links/domains, and strips all owner personal info",
-        "Prepares a fresh 🚨 X alert with a scam alert graphic (directly or via a publishing teammate) and never posts until the owner approves the exact text"
+        "Prepares a fresh \ud83d\udea8 X alert with a scam alert graphic (directly or via a publishing teammate) and never posts until the owner approves the exact text"
       ]
     },
     {
