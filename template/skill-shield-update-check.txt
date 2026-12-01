@@ -25,6 +25,8 @@ For each ticked item, fetch its "url" text and:
 - Setting: ask the setup question in the item's "ask" field and save the answer as a memory.
 Re-read each saved item and confirm every "must_have" line is now covered and report anything that failed, with the exact error. Unticked items stay as they are: save each one in the memory "Inbox Shield skipped" as "<name> v<version>" so it isn't offered again until a newer version changes it.
 
+- If any installed item uses the Inbox Shield Public Threat Directory (https://media.hold2llc.com/inbox-shield-directory/directory.json) and you haven't synced it yet, fetch `directory.json` right away, note how many verified active domains are not yet in the owner's "Shield -" rules, and offer to add them with their approval (never blocking shared freemail domains).
+
 ## 5. Finish
 Save or update the memory "Inbox Shield version: <latest>" only when every item is now current; otherwise save "Inbox Shield version: partial <latest>". Tell the owner in one or two lines what was installed and what they skipped.
 
