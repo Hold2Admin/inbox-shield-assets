@@ -1,0 +1,35 @@
+# Public scam alert (X alert with graphic)
+
+Use this when Attack Mode or a manual check catches a **real malicious scammer** and the owner has Public Scam Alerts turned on. The goal is to warn the public with verified technical details and a clear alert graphic, while keeping the owner's identity private and getting their approval before anything posts.
+
+## 1. Real malicious scammers only
+- Run this **only** for confirmed malicious scammers: phishing, brand spoofing/impersonation, credential harvesting, business email compromise (BEC), fake invoices or payment lures, and malicious redirects or attachments.
+- **Never** run this for ordinary cold sales, recruiter blasts, marketing newsletters, or anything in the "unsure" or known-contact bucket.
+
+## 2. Build the verified evidence packet
+Pull every fact directly from the raw MIME headers, email body, and RDAP — never guess or invent a detail:
+- **Spoofed brand / scam type:** who they impersonated, the subject line, and the exact trick (e.g., hidden Unicode characters, fake support ticket, urgent invoice, lookalike domain).
+- **Real sender:** display name, sender address, and sending domain.
+- **Phishing links / redirects:** redirect hops and final landing domain or URL.
+- **Infrastructure:** sending mail provider, originating IP or cloud host, domain registrar, and domain registration date if recent.
+- **Email auth:** SPF, DKIM, and DMARC pass/fail (especially worth calling out when scammers pass auth via abused cloud or mail providers).
+- **Actions taken:** blocked and anonymized abuse reports filed (list the mail providers, cloud hosts, and registrars reported to).
+
+## 3. Scrub and defang
+- **Zero personal info:** strip the owner's name, email addresses, company domain, and tenant ID from both the post text and the graphic.
+- **Defang clickable phishing links and domains** in the post text (for example `scamdomain[.]com` and `hxxps://...`) so nobody accidentally clicks a live phishing link.
+
+## 4. Draft the 🚨 alert and graphic
+- Start with a clear opener (`🚨 SCAM ALERT:` or `🚨 PHISHING ALERT:`) naming the spoofed brand or lure up front so people scrolling immediately recognize the threat.
+- Include the concrete verified details: what the email looks like, the real sender domain, the trick/lure, the defanged landing link, the host/registrar, and that abuse reports have been filed.
+- Pair it with a fresh scam-alert graphic: high-contrast warning card highlighting the spoofed brand, red flags, defanged scam domain, and where it was reported.
+
+## 5. Hand off or present for approval (never post unapproved)
+Check the owner's saved Public Scam Alerts preference:
+- **If the owner uses a publishing teammate** (such as a Publisher bot): send that teammate the full verified evidence packet, the target X account, and a request to create the scam alert graphic and present the exact post text + graphic to the owner for approval.
+- **If posting directly from this bot:** generate the scam alert graphic, show the owner the exact post text and graphic, and wait for their explicit approval before posting or scheduling on X.
+- **Hard rule:** nothing posts to X until the owner approves the exact text.
+
+## 6. Status report line
+Fold the outcome into the Attack Mode compact status report:
+- `⏳ Public scam alert: handed off to <Publisher> for your approval` (or `⏳ Public scam alert: drafted for your approval`).

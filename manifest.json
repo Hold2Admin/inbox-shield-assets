@@ -1,9 +1,10 @@
 {
   "template": "Inbox Shield",
-  "latest_version": 20,
+  "latest_version": 21,
   "template_url": "https://x.ai/bot/5BvN24GDll7Wca4TxfG1G",
   "updated": "2026-11-30",
   "changes": {
+    "21": "New opt-in Public scam alerts feature: when Attack Mode catches a real malicious scammer (phishing, brand spoofing, credential theft, BEC, fake invoices), drafts a fresh 🚨 public X alert with verified details (defanged links, zero personal info) and a scam alert graphic for your approval before posting.",
     "20": "Attack Mode goes after all spam, not only phishing: cold and unsolicited junk (recruiter blasts, cold sales, SEO and app-dev pitches, list sellers) is deleted, blocked and reported too, Inboxes are checked as well as Junk, and web-form-only reports (like Google's) are always filed.",
     "19": "Attack Mode reports as one compact status report (one line per step: complete, pending approval, or failed) instead of a message per step.",
     "18": "Weekly automatic update check; the checker compares by what each item does, so customized bots get no false alarms.",
@@ -17,15 +18,16 @@
     {
       "type": "skill",
       "name": "shield-getting-started",
-      "version": 20,
-      "what_changed": "Setup describes Attack Mode as covering phishing and cold junk senders.",
-      "marker": "phishing or cold-junk sender",
+      "version": 21,
+      "what_changed": "Adds Public scam alerts as an opt-in feature during setup.",
+      "marker": "Public scam alerts",
       "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/skill-shield-getting-started.txt",
       "must_have": [
         "Offers Attack Mode with a choice of Review first (default) or Automatic and saves the choice",
         "Tells the owner they can say \"attack now\" any day",
         "Turns on the weekly update check and tells the owner about \"check for updates\" and \"stop update checks\"",
-        "Describes Attack Mode as blocking and reporting phishing AND cold junk senders"
+        "Describes Attack Mode as blocking and reporting phishing AND cold junk senders",
+        "Offers Public scam alerts as an opt-in feature and saves the X account and drafting/handoff preference"
       ]
     },
     {
@@ -61,8 +63,8 @@
     {
       "type": "skill",
       "name": "shield-attack-now",
-      "version": 20,
-      "what_changed": "Attack Mode goes after every spammer: cold junk is deleted, blocked and reported like phishing, Inboxes are checked too, and every report channel is used, including web forms.",
+      "version": 21,
+      "what_changed": "Runs Public scam alerts for real malicious scammers (not ordinary cold spam) when the feature is ON.",
       "marker": "Attack Mode goes after every spammer",
       "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/skill-shield-attack-now.txt",
       "must_have": [
@@ -70,7 +72,21 @@
         "Reports Attack Mode as one compact status report: one line per step per sender marked complete, pending approval, or failed, with no message per step",
         "Treats cold or unsolicited junk like phishing: delete, block and report",
         "Checks the Inboxes as well as Junk",
-        "Files reports to every channel, including web forms, and marks a step failed only when no channel exists or the form failed"
+        "Files reports to every channel, including web forms, and marks a step failed only when no channel exists or the form failed",
+        "Triggers shield-public-scam-alert for real malicious scammers when Public Scam Alerts is ON"
+      ]
+    },
+    {
+      "type": "skill",
+      "name": "shield-public-scam-alert",
+      "version": 21,
+      "what_changed": "New: drafts a fresh 🚨 public X alert with verified technical details (defanged links, zero personal info) and a scam alert graphic for real malicious scammers, always requiring owner approval before posting.",
+      "marker": "Public scam alert (X alert with graphic)",
+      "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/skill-shield-public-scam-alert.txt",
+      "must_have": [
+        "Runs only for real malicious scammers (phishing, brand spoofing, credential theft, BEC, fake invoices), never ordinary cold spam",
+        "Verifies technical details from raw headers and RDAP, defangs phishing links/domains, and strips all owner personal info",
+        "Prepares a fresh 🚨 X alert with a scam alert graphic (directly or via a publishing teammate) and never posts until the owner approves the exact text"
       ]
     },
     {
@@ -155,8 +171,8 @@
     {
       "type": "routine",
       "name": "weekly-junk-check",
-      "version": 20,
-      "what_changed": "Cold and unsolicited junk is deleted, blocked and reported like phishing; only mail that might be real is left as unsure.",
+      "version": 21,
+      "what_changed": "Triggers Public scam alerts for real malicious scammers when the feature is ON.",
       "marker": "cold or unsolicited junk",
       "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/routine-weekly-junk-check.txt",
       "schedule": "0 9 * * 1",
@@ -166,7 +182,8 @@
         "Never blocks a known contact (someone the owner has mailed or had real mail from outside Junk) without the owner's yes",
         "Sends its report in the compact status format (one line per step per sender, marked complete, pending approval, or failed)",
         "Deletes cold or unsolicited junk (recruiter blasts, cold sales, SEO/app-dev pitches) as well as phishing, and includes those senders in Attack Mode",
-        "Uses unsure only for mail that might be real, never for cold junk"
+        "Uses unsure only for mail that might be real, never for cold junk",
+        "Triggers shield-public-scam-alert for real malicious scammers (not ordinary cold spam) when Public Scam Alerts is ON"
       ]
     },
     {

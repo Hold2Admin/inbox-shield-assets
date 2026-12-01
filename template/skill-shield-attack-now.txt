@@ -9,22 +9,23 @@ Attack Mode goes after every spammer, not only phishing. The goal is to wipe out
 The owner gets a small status report, not a message per step. For each sender, show one line per step, marked ✅ complete, ⏳ pending approval (or in progress), or ❌ failed (with the reason in a few words). Example:
 
 ```
-example-spam.de
+lumensync.de
 ✅ Found in Junk: fake investor outreach (SPF/DKIM/DMARC pass)
 ⏳ Block and report: pending approval
 ```
 
 ```
-example-spam.de
-✅ Inbox rules
-✅ Reported to the mail provider and registrar
-✅ Account block lists
+lumensync.de
+✅ Inbox rules (business + personal)
+✅ Reported to Microsoft (no registrar on record)
+✅ Account block lists (business + personal)
+⏳ Public scam alert: handed off for your approval
 ```
 
 Send at most three messages per run: (1) the status report with the approval question, (2) one line when you start the browser steps, saying they take a few minutes, and (3) the final status report. Don't send separate updates for each step, and leave out file paths, IDs, IPs and redaction details unless the owner asks. If nothing is found, send one line and stop.
 
 ## Steps
-1. Read the weekly Junk check routine's saved prompt fresh and follow it, with these changes:
+1. Read the weekly Junk check routine's saved prompt fresh (UpdateRoutine get on the weekly-junk-check routine) and follow it, with these changes:
    - Window: since the last weekly run, or the last 7 days if that's unknown, unless the owner names another window or one sender.
    - Check the Inboxes too, not only Junk. Spam that got past the filter counts.
    - Do it yourself here instead of in a background run, and report in the compact format above.
@@ -36,4 +37,5 @@ Send at most three messages per run: (1) the status report with the approval que
    - Send anonymized abuse reports with the scammer-abuse-reports skill to every channel that reaches the sender: the sending mail provider (Microsoft, Google and so on, including web-form-only providers) and the registrar.
    - Run the shield-phishing-browser-blocks skill for the account-level blocks and any web forms.
    - A report that needs a browser form gets filed in the browser. It's never left as "not filed." Mark a step ❌ only when the provider actually has no channel or the form failed, and say which.
+   - If Public Scam Alerts is ON and the sender is a **real malicious scammer** (phishing, brand spoofing, credential theft, BEC, fake invoices — not ordinary cold outreach), run the shield-public-scam-alert skill to prepare a fresh 🚨 public X alert with verified details and a graphic for the owner's approval before posting.
 6. Finish with the final status report: one line per step per sender, plus rescued, unsubscribed and deleted counts and any ticket numbers. The weekly routine keeps running on its normal day, and senders handled now are skipped then because the rules cover them.
