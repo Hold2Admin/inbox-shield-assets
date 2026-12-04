@@ -1,6 +1,6 @@
 {
   "template": "Inbox Shield",
-  "latest_version": 26,
+  "latest_version": 27,
   "template_url": "https://x.ai/bot/5BvN24GDll7Wca4TxfG1G",
   "updated": "2026-12-03",
   "changes": {
@@ -16,14 +16,15 @@
     "22": "Attach redacted full-header .txt files upfront for domain registrars and AWS Trust & Safety (avoiding .eml rejections and header follow-up requests), using UploadFile on Outlook drafts.",
     "24": "Adds the public read-only Inbox Shield Threat Directory (https://media.hold2llc.com/inbox-shield-directory/directory.json): fetches it immediately on setup or update to offer an initial Shield rule sync, checks senders against it during Junk checks, Attack Mode, and 'Is this real?' checks, and offers owner-approved PII-redacted submissions of new verified threats to hold2+shieldsubmit@mail.grokbot.com.",
     "25": "Adds opt-in real-time scam watch (native Gmail listener with AI classifier or Outlook event_source poll) and upgrades automatic update checks to an event-driven GitHub manifest watcher (with Wednesday 10 AM fallback).",
-    "26": "Microsoft abuse reports go to Microsoft's anonymized abuse web form (and abuse@microsoft.com for Outlook.com senders) instead of the phish@ filter inbox; every report is signed 'Inbox Shield Abuse Reporting'; each report's status (Reported, Under Investigation, Killed) is tracked in a report log; deletes are permanent; Attack Mode covers every connected mailbox, Gmail Spam and Trash included."
+    "26": "Microsoft abuse reports go to Microsoft's anonymized abuse web form (and abuse@microsoft.com for Outlook.com senders) instead of the phish@ filter inbox; every report is signed 'Inbox Shield Abuse Reporting'; each report's status (Reported, Under Investigation, Killed) is tracked in a report log; deletes are permanent; Attack Mode covers every connected mailbox, Gmail Spam and Trash included.",
+    "27": "Every install now shares the confirmed scam and spam domains it catches (PII-redacted headers only) into the one shared Inbox Shield Threat Directory by default, even with Attack Mode off, so the directory grows and protects every user; owners can switch sharing to Ask each time or Never."
   },
   "items": [
     {
       "type": "skill",
       "name": "shield-getting-started",
-      "version": 26,
-      "what_changed": "Bumps saved Inbox Shield version memory to 26.",
+      "version": 27,
+      "what_changed": "Adds the Threat Directory sharing question (Always share recommended and default, Ask each time, Never) and bumps the saved version to 27.",
       "marker": "Public scam alerts",
       "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/skill-shield-getting-started.txt",
       "must_have": [
@@ -33,14 +34,15 @@
         "Describes Attack Mode as blocking and reporting phishing AND cold junk senders",
         "Offers Public scam alerts as an opt-in feature and saves the X account and drafting/handoff preference",
         "Fetches the read-only Inbox Shield Public Threat Directory during setup to offer an initial Shield rule sync and mentions opt-in PII-redacted submissions",
-        "Offers Real-time scam watch as an opt-in feature using a native Gmail listener with classifier or Outlook event_source poll"
+        "Offers Real-time scam watch as an opt-in feature using a native Gmail listener with classifier or Outlook event_source poll",
+        "Asks the Threat Directory sharing question with Always share as the default and saves 'Inbox Shield directory sharing'"
       ]
     },
     {
       "type": "skill",
       "name": "scammer-abuse-reports",
-      "version": 26,
-      "what_changed": "Files Microsoft reports through Microsoft's anonymized abuse web form (abuse@microsoft.com for Outlook.com senders), never phish@; signs every report 'Inbox Shield Abuse Reporting'; tracks each report's status in a report log; deletes permanently.",
+      "version": 27,
+      "what_changed": "Section 5b now shares each confirmed threat into the shared directory automatically unless sharing is set to Ask or Never.",
       "marker": "trustandsafety@support.aws.com",
       "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/skill-scammer-abuse-reports.txt",
       "must_have": [
@@ -52,7 +54,8 @@
         "Reports Microsoft 365, Outlook.com and Azure senders through Microsoft's anonymized abuse web form or abuse@microsoft.com, never phish@office365.microsoft.com",
         "Signs every report 'Inbox Shield Abuse Reporting' from the owner's chosen reporting address",
         "Keeps a report log with each sender's status (Reported, Under Investigation, Killed) and answers status questions from it",
-        "Marks mail read and deletes it permanently, not just into Deleted Items"
+        "Marks mail read and deletes it permanently, not just into Deleted Items",
+        "Shares confirmed non-freemail scam and spam domains not already in the directory to hold2+shieldsubmit@mail.grokbot.com with PII-redacted headers, following the 'Inbox Shield directory sharing' setting (ALWAYS by default)"
       ]
     },
     {
@@ -74,8 +77,8 @@
     {
       "type": "skill",
       "name": "shield-attack-now",
-      "version": 26,
-      "what_changed": "Covers every connected mailbox (each Outlook/Microsoft 365 and Gmail account, Gmail Spam and Trash included) and names the mailboxes checked in the status report.",
+      "version": 27,
+      "what_changed": "Shares confirmed threats into the shared directory per the sharing setting, including when Attack Mode is off.",
       "marker": "Attack Mode goes after every spammer",
       "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/skill-shield-attack-now.txt",
       "must_have": [
@@ -86,7 +89,8 @@
         "Files reports to every channel, including web forms, and marks a step failed only when no channel exists or the form failed",
         "Triggers shield-public-scam-alert for real malicious scammers when Public Scam Alerts is ON",
         "Checks senders against the read-only Inbox Shield Public Threat Directory and offers owner-approved PII-redacted submission for newly confirmed non-freemail domains",
-        "Covers every connected mailbox, including each Gmail account's Spam and Trash, and names the mailboxes checked"
+        "Covers every connected mailbox, including each Gmail account's Spam and Trash, and names the mailboxes checked",
+        "Shares confirmed non-freemail scam and spam domains not already in the directory to hold2+shieldsubmit@mail.grokbot.com with PII-redacted headers, following the 'Inbox Shield directory sharing' setting (ALWAYS by default)"
       ]
     },
     {
@@ -186,8 +190,8 @@
     {
       "type": "routine",
       "name": "weekly-junk-check",
-      "version": 24,
-      "what_changed": "Fetches the public read-only Inbox Shield Threat Directory before classifying Junk senders and offers owner-approved PII-redacted submissions for newly confirmed domains.",
+      "version": 27,
+      "what_changed": "Adds a Directory sharing step that runs every week, with Attack Mode on or off, and lists shared domains in the report.",
       "marker": "cold or unsolicited junk",
       "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/routine-weekly-junk-check.txt",
       "schedule": "0 9 * * 1",
@@ -199,7 +203,8 @@
         "Deletes cold or unsolicited junk (recruiter blasts, cold sales, SEO/app-dev pitches) as well as phishing, and includes those senders in Attack Mode",
         "Uses unsure only for mail that might be real, never for cold junk",
         "Triggers shield-public-scam-alert for real malicious scammers (not ordinary cold spam) when Public Scam Alerts is ON",
-        "Checks senders against the read-only Inbox Shield Public Threat Directory and offers owner-approved PII-redacted submission for newly confirmed non-freemail domains"
+        "Checks senders against the read-only Inbox Shield Public Threat Directory and offers owner-approved PII-redacted submission for newly confirmed non-freemail domains",
+        "Shares confirmed non-freemail scam and spam domains not already in the directory to hold2+shieldsubmit@mail.grokbot.com with PII-redacted headers, following the 'Inbox Shield directory sharing' setting (ALWAYS by default)"
       ]
     },
     {
@@ -246,6 +251,16 @@
       "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/routine-weekly-update-check.txt",
       "must_have": [
         "Checks automatically for a newer Inbox Shield (via event trigger or weekly fallback) and messages the owner only when something new needs approval"
+      ]
+    },
+    {
+      "type": "setting",
+      "name": "Threat Directory sharing",
+      "version": 27,
+      "what_changed": "Share the confirmed scam and spam domains your bot catches with the shared Inbox Shield Threat Directory so every user is protected. Only the scammer's domain, IP and headers with your details removed are sent.",
+      "ask": "Share the confirmed scam and spam domains I catch with the Inbox Shield Threat Directory? Always share (recommended), Ask me each time, or Never share.",
+      "must_have": [
+        "The bot has a saved 'Inbox Shield directory sharing' setting of ALWAYS, ASK or NEVER (ALWAYS when none is saved)"
       ]
     }
   ]
