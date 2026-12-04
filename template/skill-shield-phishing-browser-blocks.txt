@@ -1,6 +1,6 @@
 # Shield: account-level blocks and registrar web forms
 
-Run this right after the weekly Junk check when Attack Mode is on, or whenever the owner asks to block and report a phishing or spam sender. Report in the compact status format from shield-attack-now (one line per step, marked ✅ complete, ⏳ pending, or ❌ failed); no separate message per step. Account-level blocks have no API, so do them in your own browser.
+Run this right after the weekly Junk check when Attack Mode is on, or whenever the owner asks to block and report a phishing or spam sender. Report in the compact status format from shield-attack-now (one line per step, marked ✅ complete, ⏳ pending, or ❌ failed), with a short update at each real step. Account-level blocks have no API, so do them in your own browser.
 
 ## Inputs
 - The new phishing and cold-junk sender domains cleared to act on (in Review first, only the ones the owner checked). For freemail senders, use the full addresses instead.
