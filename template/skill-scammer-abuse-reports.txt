@@ -31,6 +31,11 @@ The Report Phishing button mostly trains the recipient's own filter. The senders
 - Gmail and Google senders: use Google's abuse web forms, filed in the browser with the shield-phishing-browser-blocks skill. Use the Gmail abuse form for @gmail.com senders. When the mail came from a Google Cloud IP or through smtp-relay.gmail.com, use the Google Cloud abuse form (support.google.com/code/contact/cloud_platform_report). Google has no public abuse form for custom Workspace domains, so for those, report to the registrar and the Google Cloud form when it applies.
 - Report cold or unsolicited junk senders the same way as phishing: to the sending provider and the registrar, as spam.
 - Registrars, from RDAP: always attach the redacted `.txt` full-header evidence upfront on the very first email so they do not have to write back asking for headers. Namecheap's abuse@ email inbox works. Name.com's abuse@ inbox is not monitored, so use their web form at name.com/abuse; it takes image uploads only, so describe the evidence and offer full headers on request. Cloudflare registrar uses registrar-abuse@cloudflare.com.
+- Inboxes that are not monitored (each only sends an auto-reply pointing to a form, so an email there is wasted): Name.com abuse@ (use name.com/abuse), GoDaddy abuse@godaddy.com (use GoDaddy's Abuse Reporting Form at abuseform.com, or its abuse API for bulk), Realtime Register's rtr-security-threats@ (use the form at mydomainprovider.com/contact_abuse/; their abuse@realtimeregister.com does answer replies on an existing complaint) and phish@office365.microsoft.com (use Microsoft's form, above). When a provider's auto-reply says its inbox is not monitored, treat that address as dead from then on.
+
+## 4a. Pick the channel from section 4 every time, including follow-ups
+- Before drafting any report or follow-up, look the provider up in section 4 and use that channel. Never copy the channel from an old report-log entry, an earlier email thread or a previous draft, because those can predate a correction.
+- A follow-up on an existing ticket goes through the same channel section 4 lists. If that channel is a web form, file the follow-up on the form and quote the earlier ticket numbers in the description.
 
 ## 5. Draft, approve, send
 - Sign every report "Inbox Shield Abuse Reporting" and send it from the address the owner chose for abuse reports. Use the same name and that address as the contact on web forms. Never invent another sender name.
@@ -40,7 +45,7 @@ The Report Phishing button mostly trains the recipient's own filter. The senders
 
 ## 5a. Track each report's status
 - Keep one status per reported sender in a report log (a file or memory): Reported means no ticket and no response yet, Under Investigation means the provider opened a ticket or case, and Killed means the domain or account is confirmed dead. Record the provider, the submit date and any ticket number.
-- Answer any status question from that log first, never by searching the inbox day by day. When a provider opens a ticket, move that sender to Under Investigation; when the domain stops resolving or the provider confirms suspension, move it to Killed.
+- Answer any status question from that log first, never by searching the inbox day by day. When a provider opens a ticket, move that sender to Under Investigation; move it to Killed only when the registry shows a hold (clientHold or serverHold) or the domain returns NXDOMAIN, and it has no live A, MX or SPF record on the domain or its sending subdomains. A provider saying "suspended" is not a kill until the registry and DNS show it; follow up after 24 hours if they don't.
 - The Inbox Shield Public Threat Directory is read-only for you; use it only to see whether a sender is already a verified threat.
 
 ## 5b. Share with the Inbox Shield Threat Directory

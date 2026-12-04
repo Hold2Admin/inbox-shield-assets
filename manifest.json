@@ -1,6 +1,6 @@
 {
   "template": "Inbox Shield",
-  "latest_version": 28,
+  "latest_version": 29,
   "template_url": "https://x.ai/bot/5BvN24GDll7Wca4TxfG1G",
   "updated": "2026-12-04",
   "changes": {
@@ -18,14 +18,15 @@
     "25": "Adds opt-in real-time scam watch (native Gmail listener with AI classifier or Outlook event_source poll) and upgrades automatic update checks to an event-driven GitHub manifest watcher (with Wednesday 10 AM fallback).",
     "26": "Microsoft abuse reports go to Microsoft's anonymized abuse web form (and abuse@microsoft.com for Outlook.com senders) instead of the phish@ filter inbox; every report is signed 'Inbox Shield Abuse Reporting'; each report's status (Reported, Under Investigation, Killed) is tracked in a report log; deletes are permanent; Attack Mode covers every connected mailbox, Gmail Spam and Trash included.",
     "27": "Every install now shares the confirmed scam and spam domains it catches (PII-redacted headers only) into the one shared Inbox Shield Threat Directory by default, even with Attack Mode off, so the directory grows and protects every user; owners can switch sharing to Ask each time or Never.",
-    "28": "Attack Mode and abuse reports now go after the whole scam network, not just the sender: every lure page, cloud bucket, redirect domain, host and related sibling domain is mapped, reported to its own provider, and shared with the Threat Directory as one campaign."
+    "28": "Attack Mode and abuse reports now go after the whole scam network, not just the sender: every lure page, cloud bucket, redirect domain, host and related sibling domain is mapped, reported to its own provider, and shared with the Threat Directory as one campaign.",
+    "29": "Abuse reports skip inboxes that aren't monitored (GoDaddy, Name.com, Realtime Register, phish@) and use each provider's form, follow-ups go through the same listed channel, and a domain only counts as Killed once the registry and DNS show it."
   },
   "items": [
     {
       "type": "skill",
       "name": "shield-getting-started",
-      "version": 28,
-      "what_changed": "Version 28; sharing question mentions the scam network (domains, IPs, lure links).",
+      "version": 29,
+      "what_changed": "Saves Inbox Shield version 29 at setup.",
       "marker": "Public scam alerts",
       "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/skill-shield-getting-started.txt",
       "must_have": [
@@ -42,8 +43,8 @@
     {
       "type": "skill",
       "name": "scammer-abuse-reports",
-      "version": 28,
-      "what_changed": "New network-mapping step: every node of a scam network gets its own anonymized report and goes to the Threat Directory under one campaign name.",
+      "version": 29,
+      "what_changed": "Lists abuse inboxes that aren't monitored and the form to use instead, sends follow-ups through the same listed channel, and counts a domain as Killed only when the registry and DNS show it.",
       "marker": "trustandsafety@support.aws.com",
       "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/skill-scammer-abuse-reports.txt",
       "must_have": [
@@ -57,7 +58,10 @@
         "Keeps a report log with each sender's status (Reported, Under Investigation, Killed) and answers status questions from it",
         "Marks mail read and deletes it permanently, not just into Deleted Items",
         "Shares confirmed non-freemail scam and spam domains not already in the directory to hold2+shieldsubmit@mail.grokbot.com with PII-redacted headers, following the 'Inbox Shield directory sharing' setting (ALWAYS by default)",
-        "Maps the whole scam network (hosts, lure pages, buckets, redirects, registries, CDNs, sibling domains) and files a separate anonymized report for each node through its own channel."
+        "Maps the whole scam network (hosts, lure pages, buckets, redirects, registries, CDNs, sibling domains) and files a separate anonymized report for each node through its own channel.",
+        "Skips abuse inboxes that aren't monitored (GoDaddy, Name.com, Realtime Register's security address, phish@) and files on each provider's web form instead",
+        "Picks the channel for every report and follow-up from the skill's channel list, never from an old thread or earlier draft",
+        "Marks a sender Killed only when the registry shows a hold or the domain is gone and it has no live A, MX or SPF record"
       ]
     },
     {
