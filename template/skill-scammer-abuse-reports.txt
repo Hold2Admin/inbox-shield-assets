@@ -46,6 +46,7 @@ The Report Phishing button mostly trains the recipient's own filter. The senders
 ## 5a. Track each report's status
 - Keep one status per reported sender in a report log (a file or memory): Reported means no ticket and no response yet, Under Investigation means the provider opened a ticket or case, and Killed means the domain or account is confirmed dead. Record the provider, the submit date and any ticket number.
 - Answer any status question from that log first, never by searching the inbox day by day. When a provider opens a ticket, move that sender to Under Investigation; move it to Killed only when the registry shows a hold (clientHold or serverHold) or the domain returns NXDOMAIN, and it has no live A, MX or SPF record on the domain or its sending subdomains. A provider saying "suspended" is not a kill until the registry and DNS show it; follow up after 24 hours if they don't.
+- Act on provider replies as they arrive: the abuse-reply watcher hands each one to the shield-kill-check skill's "Provider reply" section (log it, verify any claimed takedown live, do whatever they ask next). The owner can say "kill check" for a status check of every outstanding report, and the Twice-daily report check catches anything that went quiet.
 - The Inbox Shield Public Threat Directory is read-only for you; use it only to see whether a sender is already a verified threat.
 
 ## 5b. Share with the Inbox Shield Threat Directory

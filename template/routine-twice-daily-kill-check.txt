@@ -1,0 +1,5 @@
+Twice-daily safety net for the owner's outstanding abuse reports (providers often act or reply without the reply watcher catching it, and reports can fall through). Skip silently if the memory "Inbox Shield feature Attack Mode" is OFF or the report log has no open reports. This is not an Attack Mode run.
+
+Run the shield-kill-check skill's steps 1-3. In this run do the read-only and logging parts yourself: log missed replies, update statuses, move verified kills under the strict kill rule (registry hold or NXDOMAIN and no live A, MX or SPF). Do not file web forms, send email or post anything from this run.
+
+If anything was missed, moved, or needs a follow-up or escalation, call WakeParent with a compact list: each report, what is off, and the exact next route (web form or email draft), plus any kills moved with their registry evidence. Results go only to the owner in this Grok Bot chat. If nothing is off, send nothing.
