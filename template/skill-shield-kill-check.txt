@@ -2,6 +2,10 @@
 
 Trigger words: the owner says "kill check". This is NOT an Attack Mode run; no new senders are hunted. It checks every report already filed so nothing falls through, catches provider replies that were missed, fixes reports that went the wrong way, and confirms kills live. Run it live in the chat with a short update at each real step. The twice-daily report check routine runs the same steps on its own. When a provider reply arrives (the reply watcher), use the "Provider reply" section.
 
+## Order and verification
+Work in the most efficient order: read the report log first, then search mail and match every finding to its log row before saying anything about it. Only what the row really lacks counts as a miss.
+Before reporting any discrepancy (a missing reply, wrong route, missing kill, mismatch), check everything that could explain it: the log row and its notes, sent mail, every mailbox folder including Deleted Items, the public directory, and live DNS/RDAP. Report it only once it is still a real discrepancy after that check. Updates describe confirmed findings, not first impressions.
+
 Source of truth: the report log kept by the scammer-abuse-reports skill (section 5a): one row per report with provider, channel used, submit date, ticket numbers, status and dated notes.
 
 ## 1. Replies nobody acted on
