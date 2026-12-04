@@ -20,16 +20,22 @@ The Report Phishing button mostly trains the recipient's own filter. The senders
 - In each report, ask the provider not to forward the reporter's details or email address to the domain owner/registrant.
 
 ## 4. Pick the right recipients and attachment format
-- Microsoft 365 senders: email phish@office365.microsoft.com with the redacted `.eml` files attached.
+- Microsoft 365 / Exchange Online tenants, Outlook.com accounts, Azure IPs and Entra ID apps: file Microsoft's abuse web form (MSRC, https://msrc.microsoft.com/report/abuse) in the browser, with "Anonymize report" checked. Use "URL - Phishing Website" for phishing or fake-outreach domains (up to 10 URLs of the same type per report), for @outlook.com, @hotmail.com, @live.com or @msn.com senders email abuse@microsoft.com instead (the portal's "Outlook Spam" option is only a mailto link to that address, not a form), and use "IP Address - Spam" for Azure IPs. Never use phish@office365.microsoft.com as the report: it is a one-way filter-training inbox with no case and no reply. The confirmation page may show no case number, so record the submit date and watch the report inbox for an MSRC email.
 - AWS SES / AWS senders: email trustandsafety@support.aws.com with the redacted `.txt` file attached (AWS rejects `.eml` and only accepts `.txt`, `.log`, `.xlsx`, `.docx`, or `.PDF`).
 - Gmail and Google senders: use Google's abuse web forms, filed in the browser with the shield-phishing-browser-blocks skill. Use the Gmail abuse form for @gmail.com senders. When the mail came from a Google Cloud IP or through smtp-relay.gmail.com, use the Google Cloud abuse form (support.google.com/code/contact/cloud_platform_report). Google has no public abuse form for custom Workspace domains, so for those, report to the registrar and the Google Cloud form when it applies.
 - Report cold or unsolicited junk senders the same way as phishing: to the sending provider and the registrar, as spam.
 - Registrars, from RDAP: always attach the redacted `.txt` full-header evidence upfront on the very first email so they do not have to write back asking for headers. Namecheap's abuse@ email inbox works. Name.com's abuse@ inbox is not monitored, so use their web form at name.com/abuse; it takes image uploads only, so describe the evidence and offer full headers on request. Cloudflare registrar uses registrar-abuse@cloudflare.com.
 
 ## 5. Draft, approve, send
+- Sign every report "Inbox Shield Abuse Reporting" and send it from the address the owner chose for abuse reports. Use the same name and that address as the contact on web forms. Never invent another sender name.
 - Write one short factual report per provider: the domains, the sender addresses, UTC timestamps, what each email impersonates, and a request to suspend.
-- Save each report as a draft in the owner's mailbox and attach the redacted evidence file (`.txt` for AWS and registrars, `.eml` for Microsoft) before asking for approval. On Outlook/Microsoft 365, upload draft attachments with `UploadFile` (`destination.draftId`) rather than `add-mail-attachment`. Send nothing and submit no form until the owner says to.
+- Save each report as a draft in the owner's mailbox and attach the redacted evidence file (`.txt` for AWS and registrars; Microsoft goes through its web form) before asking for approval. On Outlook/Microsoft 365, upload draft attachments with `UploadFile` (`destination.draftId`) rather than `add-mail-attachment`. Send nothing and submit no form until the owner says to.
 - After sending, check Sent Items and watch for acknowledgments. Record the ticket numbers, mark the acknowledgment emails read, then delete them.
+
+## 5a. Track each report's status
+- Keep one status per reported sender in a report log (a file or memory): Reported means no ticket and no response yet, Under Investigation means the provider opened a ticket or case, and Killed means the domain or account is confirmed dead. Record the provider, the submit date and any ticket number.
+- Answer any status question from that log first, never by searching the inbox day by day. When a provider opens a ticket, move that sender to Under Investigation; when the domain stops resolving or the provider confirms suspension, move it to Killed.
+- The Inbox Shield Public Threat Directory is read-only for you; use it only to see whether a sender is already a verified threat.
 
 ## 5b. Share with the Inbox Shield Public Threat Directory (optional, owner-approved)
 - If the confirmed scam or spam domain is NOT already listed in https://media.hold2llc.com/inbox-shield-directory/directory.json (and is not a shared freemail provider like gmail.com or outlook.com), ask the owner if they also want to submit it to the community directory.
@@ -37,4 +43,6 @@ The Report Phishing button mostly trains the recipient's own filter. The senders
 
 ## 6. Block what remains
 - Add the domains to the owner's "Shield -" inbox rules only after the owner approves.
-- Whenever you delete an email, mark it read first.
+- Whenever you delete an email, mark it read first, then delete it permanently (not just a move to Deleted Items).
+
+**Permanent delete (required):** every delete in this skill means mark the message read, then permanently delete it so it never stays in Deleted Items or Trash. In Outlook / Microsoft 365, use the skip-Deleted-Items (Shift+Delete) tool, for example `delete-mail-message-skip-deleted-items`; the plain `delete_mail_message` tool only moves mail to Deleted Items. Inbox rules can only move mail to Deleted Items, so after any rule-based delete, permanently delete the rule's matches from Deleted Items as well. Gmail's connector can only move mail to Trash, which Gmail empties by itself after 30 days, so don't use a browser pass just to empty Trash.

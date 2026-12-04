@@ -28,6 +28,7 @@ Send at most three messages per run: (1) the status report with the approval que
 1. Read the weekly Junk check routine's saved prompt fresh (UpdateRoutine get on the weekly-junk-check routine) and follow it, with these changes:
    - Window: since the last weekly run, or the last 7 days if that's unknown, unless the owner names another window or one sender.
    - Check the Inboxes too, not only Junk. Spam that got past the filter counts.
+   - Cover every connected mailbox, not only the main one: each Outlook or Microsoft 365 account and each Gmail account (for Gmail, search Spam and Trash too). Name the mailboxes checked at the top of the status report, and say plainly if one couldn't be reached.
    - Fetch https://media.hold2llc.com/inbox-shield-directory/directory.json (read-only) and flag any sender domain or IP already listed in the Inbox Shield Public Threat Directory on its evidence line.
    - Do it yourself here instead of in a background run, and report in the compact format above.
 2. Attack Mode OFF: run the normal check (rescue real mail; delete phishing and cold junk, marking each read first; do the verified one-click unsubscribe) and propose new block domains for approval. Block and report nothing.
