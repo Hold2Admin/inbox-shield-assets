@@ -12,6 +12,12 @@ The Report Phishing button mostly trains the recipient's own filter. The senders
 - Check the sender domain and sending IP against the read-only Inbox Shield Public Threat Directory (https://media.hold2llc.com/inbox-shield-directory/directory.json) to see if it is already a verified threat.
 - Find the registrar for each sender domain and linked landing-page domain using RDAP. The rdap.org redirector fails for some country-code TLDs; .co resolves at rdap.registry.co/co/domain/.
 
+## 2a. Map the whole network (the target is the operation, not one sender)
+- Take down entire networks and networks of networks. From each message, list every node: sending IPs and hosts, sender and DKIM domains, every link, redirect, tracking and image domain, and every cloud-hosted lure page or bucket. Never open them in a browser; use DNS over HTTPS, RDAP and plain HTTP status checks only.
+- For each node record the host and its abuse contact, registrar, registry (ccTLD operator for country domains, for example PANDI/IDADX for .id or the zone administrator for a .biz.ua-style second-level zone), nameservers or CDN, and live/dead status. For public cloud buckets, list the bucket and check every sibling page, not only the one in the email.
+- Pivot to siblings: other senders or directory entries sharing an IP or hosting block, nameserver pair, registrar and registration window, sender-ID pattern, template or bucket naming. Group them under one campaign name.
+- Every node gets its own report through its own channel (host, registrar, registry, DNS/CDN, cloud/storage provider, URL shortener, ESP, OAuth app owner). A web form that needs a file gets a sanitized evidence image made for it: text only, the facts of the attack, no owner details.
+
 ## 3. Hide the owner's identity (always, by default)
 - In every saved evidence file, replace the owner's name, every one of their email addresses, their company domain and any tenant id with REDACTED or redacted.example. That includes the To line, the Delivered-To line, the darn= values in DKIM and ARC headers, and the body.
 - Keep the Received, Authentication-Results and X-MS headers intact. Re-grep to confirm nothing personal is left.
@@ -39,7 +45,7 @@ The Report Phishing button mostly trains the recipient's own filter. The senders
 
 ## 5b. Share with the Inbox Shield Threat Directory
 - The directory is one shared database: every Inbox Shield bot's confirmed threats go into it, and every bot blocks what's in it. Check the memory "Inbox Shield directory sharing" (ALWAYS when none is saved).
-- If the confirmed scam or spam domain is NOT already listed in https://media.hold2llc.com/inbox-shield-directory/directory.json, and is not a shared freemail provider like gmail.com or outlook.com or a real company whose account was hacked, email `hold2+shieldsubmit@mail.grokbot.com` with the target domain, sending IP(s), threat category (`phishing`, `brand_spoofing`, or `unsolicited_bulk`), impersonated brand (if any), and the PII-redacted full-header `.txt` file attached. Never include any recipient PII. Submissions are vetted before publication.
+- Share the whole network, not only the sender. For every node NOT already listed in https://media.hold2llc.com/inbox-shield-directory/directory.json (skip shared freemail providers like gmail.com or outlook.com and real companies whose accounts were hacked), email `hold2+shieldsubmit@mail.grokbot.com` once per campaign with: each sender domain and its sending IP(s), each lure page or bucket URL and the sender it belongs to, redirect and sibling domains, threat category (`phishing`, `brand_spoofing`, or `unsolicited_bulk`), impersonated brand (if any), a campaign name, the evidence linking the nodes (marked verified or pattern), and the PII-redacted full-header `.txt` file attached. Never include any recipient PII. Submissions are vetted before publication.
 - ALWAYS: send it as part of the report without asking. ASK: ask the owner first. NEVER: don't send it.
 
 ## 6. Block what remains
