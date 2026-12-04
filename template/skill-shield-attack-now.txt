@@ -22,7 +22,19 @@ lumensync.de
 ⏳ Public scam alert: handed off for your approval
 ```
 
-Send at most three messages per run: (1) the status report with the approval question, (2) one line when you start the browser steps, saying they take a few minutes, and (3) the final status report. Don't send separate updates for each step, and leave out file paths, IDs, IPs and redaction details unless the owner asks. If nothing is found, send one line and stop.
+Send a short update at each real step (a result, a blocker, or the start of browser steps, which take a few minutes). The approval question and the final result each go out as the compact status report above. Leave out file paths, IDs, IPs and redaction details unless the owner asks. If nothing is found, send one line and stop. Never say "next" and then end the turn: either do that step now or say plainly that it is waiting and on what.
+
+## Words
+- **Attack:** a fresh run over every connected mailbox (each Outlook / Microsoft 365 account and each Gmail account) for new junk and phishing.
+- **Sweep / kill check:** a status check of existing threats and open abuse reports (the shield-kill-check skill). No new senders are hunted.
+
+## Tiers (decide one for every sender before acting)
+- **Tier 1, phishing or burn domains** (brand spoofing, credential theft, fake invoices, fake investor outreach, newly registered throwaway domains): every step below, plus directory sharing.
+- **Tier 2, cold spam and fake "Re:" threads:** Shield rules, account blocks, reports to the mail provider and registrar. A repeat sender or a burn domain is promoted to Tier 1.
+- **Tier 3, real marketing or recruiting firms:** verified one-click unsubscribe first; if there is no working opt-out, a quiet block in the Shield rules. Never report them or share them to the directory.
+
+## Copy, never recall
+Before any report, form or browser brief, open the channel and form settings in scammer-abuse-reports section 4 and shield-phishing-browser-blocks, and copy them word for word. Never describe a form, incident type, URL or reporter name from memory. If a form doesn't match what the skill says, fix the skill in the same run.
 
 ## Steps
 1. Read the weekly Junk check routine's saved prompt fresh (UpdateRoutine get on the weekly-junk-check routine) and follow it, with these changes:

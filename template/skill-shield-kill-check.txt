@@ -18,6 +18,8 @@ For each needed action: a form-only provider gets its web form; an email channel
 ## 3. Live status of every reported domain
 - Check DNS (A, MX, TXT, NS) through a DNS-over-HTTPS resolver such as https://dns.google/resolve?name=<domain>&type=A, and the registry's RDAP record (https://rdap.org/domain/<domain>, or the registry's own RDAP server when rdap.org has none). Note the RDAP status and its "last changed" date.
 - Strict kill rule: Killed only when the registry shows clientHold or serverHold OR the domain returns NXDOMAIN, AND there is no live A, MX or SPF record on the domain or its sending subdomains. A provider saying "suspended" is not a kill until the registry and DNS show it. Missing records with no hold mean dormant, not killed.
+- Who gets credit: credit a host or registrar on a kill only when that provider confirmed the action. If only independent checks show it is dead, label it "Server Offline (Verified)".
+- Repeat sender: new mail from an already-reported domain is fresh evidence. Escalate it with updated headers, the report count and a provider follow-up; never just delete it as already handled.
 - A new kill: move it to Killed in the log with the evidence (RDAP status, last-changed time, DNS result).
 - A kill that came back (live A, MX or SPF and no hold): move it back to Under Investigation.
 

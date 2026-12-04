@@ -1,6 +1,6 @@
 {
  "template": "Inbox Shield",
- "latest_version": 30,
+ "latest_version": 31,
  "template_url": "https://x.ai/bot/5BvN24GDll7Wca4TxfG1G",
  "updated": "2026-12-04",
  "changes": {
@@ -20,14 +20,15 @@
   "27": "Every install now shares the confirmed scam and spam domains it catches (PII-redacted headers only) into the one shared Inbox Shield Threat Directory by default, even with Attack Mode off, so the directory grows and protects every user; owners can switch sharing to Ask each time or Never.",
   "28": "Attack Mode and abuse reports now go after the whole scam network, not just the sender: every lure page, cloud bucket, redirect domain, host and related sibling domain is mapped, reported to its own provider, and shared with the Threat Directory as one campaign.",
   "29": "Abuse reports skip inboxes that aren't monitored (GoDaddy, Name.com, Realtime Register, phish@) and use each provider's form, follow-ups go through the same listed channel, and a domain only counts as Killed once the registry and DNS show it.",
-  "30": "New \"kill check\" skill and twice-daily report check, plus an event-driven abuse-reply watcher set up with Attack Mode, so provider replies are acted on the moment they arrive and no report falls through until the domain is confirmed dead."
+  "30": "New \"kill check\" skill and twice-daily report check, plus an event-driven abuse-reply watcher set up with Attack Mode, so provider replies are acted on the moment they arrive and no report falls through until the domain is confirmed dead.",
+  "31": "Locked-in reporting: one reporter name everywhere ('Inbox Shield Abuse Reporting'); exact form links and settings for Microsoft (URL - Phishing Website, anonymized, UTC time, https:// source), GoDaddy Legal Portal, Dynadot, Cloudflare, Gmail, Google Cloud, .id and Realtime Register; a list of abuse addresses that have taken real reports; email reports staged as send cards and web forms filed automatically in Attack Mode; Tier 1/2/3 rules in Attack Mode; 'copy, never recall' rule for forms; short update at each real step; kill check labels 'Server Offline (Verified)' unless the provider confirmed, and escalates repeat senders."
  },
  "items": [
   {
    "type": "skill",
    "name": "shield-getting-started",
-   "version": 30,
-   "what_changed": "With Attack Mode on, sets up an event-driven abuse-reply watcher, keeps the twice-daily report check on, tells the owner about \"kill check\", and saves Inbox Shield version 30.",
+   "version": 31,
+   "what_changed": "Suggests the reporter name \"Inbox Shield Abuse Reporting\"; version 31.",
    "marker": "Public scam alerts",
    "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/skill-shield-getting-started.txt",
    "must_have": [
@@ -45,8 +46,8 @@
   {
    "type": "skill",
    "name": "scammer-abuse-reports",
-   "version": 30,
-   "what_changed": "Provider replies are acted on as they arrive through the reply watcher and the shield-kill-check skill; \"kill check\" checks every outstanding report.",
+   "version": 31,
+   "what_changed": "Exact MSRC URL and type, GoDaddy Legal Portal, known abuse addresses, send cards for email reports, automatic web forms in Attack Mode, no AbuseIPDB.",
    "marker": "trustandsafety@support.aws.com",
    "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/skill-scammer-abuse-reports.txt",
    "must_have": [
@@ -64,14 +65,15 @@
     "Skips abuse inboxes that aren't monitored (GoDaddy, Name.com, Realtime Register's security address, phish@) and files on each provider's web form instead",
     "Picks the channel for every report and follow-up from the skill's channel list, never from an old thread or earlier draft",
     "Marks a sender Killed only when the registry shows a hold or the domain is gone and it has no live A, MX or SPF record",
-    "Hands each provider reply to the shield-kill-check skill (log it, verify claimed takedowns live, do what the provider asks next) and points the owner to \"kill check\" and the Twice-daily report check"
+    "Hands each provider reply to the shield-kill-check skill (log it, verify claimed takedowns live, do what the provider asks next) and points the owner to \"kill check\" and the Twice-daily report check",
+    "Stages email reports as send cards and files web forms automatically in Attack Mode"
    ]
   },
   {
    "type": "skill",
    "name": "shield-phishing-browser-blocks",
-   "version": 20,
-   "what_changed": "Blocks spam senders as well as phishing, and files mail-provider web forms (like Google's) from a signed-out browser, never leaving one unfiled.",
+   "version": 31,
+   "what_changed": "Exact form links for every web-form provider and full Microsoft MSRC form settings.",
    "marker": "Registrars and mail providers that take web forms only",
    "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/skill-shield-phishing-browser-blocks.txt",
    "must_have": [
@@ -80,14 +82,15 @@
     "With Attack Mode set to Review first, acts only on senders the owner approved",
     "Folds its results into the one compact status report instead of sending a message per step",
     "Blocks and reports cold-junk senders as well as phishing",
-    "Files mail-provider web forms such as Google's from a signed-out browser and never leaves a reachable form unfiled"
+    "Files mail-provider web forms such as Google's from a signed-out browser and never leaves a reachable form unfiled",
+    "Lists exact web-form links and the Microsoft MSRC form settings (URL - Phishing Website, anonymized, UTC time, https:// source)"
    ]
   },
   {
    "type": "skill",
    "name": "shield-attack-now",
-   "version": 28,
-   "what_changed": "Maps the whole scam network behind each sender and reports and shares every node, grouped by campaign.",
+   "version": 31,
+   "what_changed": "Attack vs Sweep, Tier 1/2/3 rules, copy-never-recall for forms, update at each real step.",
    "marker": "Attack Mode goes after every spammer",
    "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/skill-shield-attack-now.txt",
    "must_have": [
@@ -101,7 +104,8 @@
     "Covers every connected mailbox, including each Gmail account's Spam and Trash, and names the mailboxes checked",
     "Shares confirmed non-freemail scam and spam domains not already in the directory to hold2+shieldsubmit@mail.grokbot.com with PII-redacted headers, following the 'Inbox Shield directory sharing' setting (ALWAYS by default)",
     "Maps every link, lure page, cloud bucket (with sibling pages), redirect domain, host, registrar, registry and CDN behind each scam sender, and links related senders into one campaign.",
-    "Reports every node of the network to its own provider and shares the whole network with the Threat Directory; the status report groups nodes by campaign."
+    "Reports every node of the network to its own provider and shares the whole network with the Threat Directory; the status report groups nodes by campaign.",
+    "Sorts every sender into Tier 1 (phishing, full attack + directory), Tier 2 (cold spam, block and report), Tier 3 (real marketing, unsubscribe only)"
    ]
   },
   {
@@ -277,8 +281,8 @@
   {
    "type": "skill",
    "name": "shield-kill-check",
-   "version": 30,
-   "what_changed": "New: say \"kill check\" for a status check of every outstanding abuse report: missed provider replies, reports that went quiet or the wrong way, provider requests, escalations, and live kill confirmation. Also handles each provider reply the moment it arrives.",
+   "version": 31,
+   "what_changed": "\"Server Offline (Verified)\" unless the provider confirmed; repeat senders escalated.",
    "marker": "Kill check: status of every outstanding abuse report",
    "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/skill-shield-kill-check.txt",
    "must_have": [
@@ -286,7 +290,8 @@
     "Finds provider replies that were never logged in the owner's mailboxes (Inbox and Junk/Spam) and logs them",
     "Flags every open report that fell through (2 business days quiet), went the wrong route, has an unanswered provider request, or needs escalation, and does the next step anonymized per the Attack Mode style",
     "Checks every reported domain live (DNS over HTTPS and registry RDAP) and marks Killed only under the strict kill rule, moving revived kills back",
-    "Handles a single provider reply from the reply watcher: logs it, live-verifies a claimed takedown, and does what the provider asked next without replying on its own"
+    "Handles a single provider reply from the reply watcher: logs it, live-verifies a claimed takedown, and does what the provider asked next without replying on its own",
+    "Labels a dead server \"Server Offline (Verified)\" unless the provider confirmed the takedown"
    ]
   },
   {
