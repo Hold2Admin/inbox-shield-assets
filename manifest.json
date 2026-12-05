@@ -1,314 +1,318 @@
 {
- "template": "Inbox Shield",
- "latest_version": 32,
- "template_url": "https://x.ai/bot/5BvN24GDll7Wca4TxfG1G",
- "updated": "2026-12-04",
- "changes": {
-  "21": "New opt-in Public scam alerts feature: when Attack Mode catches a real malicious scammer (phishing, brand spoofing, credential theft, BEC, fake invoices), drafts a fresh \ud83d\udea8 public X alert with verified details (defanged links, zero personal info) and a scam alert graphic for your approval before posting.",
-  "20": "Attack Mode goes after all spam, not only phishing: cold and unsolicited junk (recruiter blasts, cold sales, SEO and app-dev pitches, list sellers) is deleted, blocked and reported too, Inboxes are checked as well as Junk, and web-form-only reports (like Google's) are always filed.",
-  "19": "Attack Mode reports as one compact status report (one line per step: complete, pending approval, or failed) instead of a message per step.",
-  "18": "Weekly automatic update check; the checker compares by what each item does, so customized bots get no false alarms.",
-  "15": "Check for updates (delta check).",
-  "14": "Attack now on demand.",
-  "13": "Attack Mode Review first (default) or Automatic; known-contact safeguard.",
-  "10": "Auto block and report renamed Attack Mode.",
-  "9": "Auto block and report toggle; account-level blocks and registrar web forms.",
-  "22": "Attach redacted full-header .txt files upfront for domain registrars and AWS Trust & Safety (avoiding .eml rejections and header follow-up requests), using UploadFile on Outlook drafts.",
-  "24": "Adds the public read-only Inbox Shield Threat Directory (https://media.hold2llc.com/inbox-shield-directory/directory.json): fetches it immediately on setup or update to offer an initial Shield rule sync, checks senders against it during Junk checks, Attack Mode, and 'Is this real?' checks, and offers owner-approved PII-redacted submissions of new verified threats to hold2+shieldsubmit@mail.grokbot.com.",
-  "25": "Adds opt-in real-time scam watch (native Gmail listener with AI classifier or Outlook event_source poll) and upgrades automatic update checks to an event-driven GitHub manifest watcher (with Wednesday 10 AM fallback).",
-  "26": "Microsoft abuse reports go to Microsoft's anonymized abuse web form (and abuse@microsoft.com for Outlook.com senders) instead of the phish@ filter inbox; every report is signed 'Inbox Shield Abuse Reporting'; each report's status (Reported, Under Investigation, Killed) is tracked in a report log; deletes are permanent; Attack Mode covers every connected mailbox, Gmail Spam and Trash included.",
-  "27": "Every install now shares the confirmed scam and spam domains it catches (PII-redacted headers only) into the one shared Inbox Shield Threat Directory by default, even with Attack Mode off, so the directory grows and protects every user; owners can switch sharing to Ask each time or Never.",
-  "28": "Attack Mode and abuse reports now go after the whole scam network, not just the sender: every lure page, cloud bucket, redirect domain, host and related sibling domain is mapped, reported to its own provider, and shared with the Threat Directory as one campaign.",
-  "29": "Abuse reports skip inboxes that aren't monitored (GoDaddy, Name.com, Realtime Register, phish@) and use each provider's form, follow-ups go through the same listed channel, and a domain only counts as Killed once the registry and DNS show it.",
-  "30": "New \"kill check\" skill and twice-daily report check, plus an event-driven abuse-reply watcher set up with Attack Mode, so provider replies are acted on the moment they arrive and no report falls through until the domain is confirmed dead.",
-  "31": "Locked-in reporting: one reporter name everywhere ('Inbox Shield Abuse Reporting'); exact form links and settings for Microsoft (URL - Phishing Website, anonymized, UTC time, https:// source), GoDaddy Legal Portal, Dynadot, Cloudflare, Gmail, Google Cloud, .id and Realtime Register; a list of abuse addresses that have taken real reports; email reports staged as send cards and web forms filed automatically in Attack Mode; Tier 1/2/3 rules in Attack Mode; 'copy, never recall' rule for forms; short update at each real step; kill check labels 'Server Offline (Verified)' unless the provider confirmed, and escalates repeat senders.",
-  "32": "Kill check works in the smart order: reads the report log first, matches every reply to its row before calling anything a miss, and checks every source before reporting a discrepancy."
- },
- "items": [
-  {
-   "type": "skill",
-   "name": "shield-getting-started",
-   "version": 32,
-   "what_changed": "Suggests the reporter name \"Inbox Shield Abuse Reporting\"; version 31.",
-   "marker": "Public scam alerts",
-   "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/skill-shield-getting-started.txt",
-   "must_have": [
-    "Offers Attack Mode with a choice of Review first (default) or Automatic and saves the choice",
-    "Tells the owner they can say \"attack now\" any day",
-    "Turns on automatic update checks (preferring the event-driven manifest watcher with weekly fallback) and tells the owner about \"check for updates\" and \"stop update checks\"",
-    "Describes Attack Mode as blocking and reporting phishing AND cold junk senders",
-    "Offers Public scam alerts as an opt-in feature and saves the X account and drafting/handoff preference",
-    "Fetches the read-only Inbox Shield Public Threat Directory during setup to offer an initial Shield rule sync and mentions opt-in PII-redacted submissions",
-    "Offers Real-time scam watch as an opt-in feature using a native Gmail listener with classifier or Outlook event_source poll",
-    "Asks the Threat Directory sharing question with Always share as the default and saves 'Inbox Shield directory sharing'",
-    "With Attack Mode ON, sets up an event-driven abuse-reply watcher (Gmail trigger with classifier, Outlook event_source, or report-inbox email trigger) that hands each provider reply to the shield-kill-check skill, keeps the Twice-daily report check on, and tells the owner they can say \"kill check\""
-   ]
+  "template": "Inbox Shield",
+  "latest_version": 33,
+  "template_url": "https://x.ai/bot/5BvN24GDll7Wca4TxfG1G",
+  "updated": "2026-12-05",
+  "changes": {
+    "21": "New opt-in Public scam alerts feature: when Attack Mode catches a real malicious scammer (phishing, brand spoofing, credential theft, BEC, fake invoices), drafts a fresh 🚨 public X alert with verified details (defanged links, zero personal info) and a scam alert graphic for your approval before posting.",
+    "20": "Attack Mode goes after all spam, not only phishing: cold and unsolicited junk (recruiter blasts, cold sales, SEO and app-dev pitches, list sellers) is deleted, blocked and reported too, Inboxes are checked as well as Junk, and web-form-only reports (like Google's) are always filed.",
+    "19": "Attack Mode reports as one compact status report (one line per step: complete, pending approval, or failed) instead of a message per step.",
+    "18": "Weekly automatic update check; the checker compares by what each item does, so customized bots get no false alarms.",
+    "15": "Check for updates (delta check).",
+    "14": "Attack now on demand.",
+    "13": "Attack Mode Review first (default) or Automatic; known-contact safeguard.",
+    "10": "Auto block and report renamed Attack Mode.",
+    "9": "Auto block and report toggle; account-level blocks and registrar web forms.",
+    "22": "Attach redacted full-header .txt files upfront for domain registrars and AWS Trust & Safety (avoiding .eml rejections and header follow-up requests), using UploadFile on Outlook drafts.",
+    "24": "Adds the public read-only Inbox Shield Threat Directory (https://media.hold2llc.com/inbox-shield-directory/directory.json): fetches it immediately on setup or update to offer an initial Shield rule sync, checks senders against it during Junk checks, Attack Mode, and 'Is this real?' checks, and offers owner-approved PII-redacted submissions of new verified threats to hold2+shieldsubmit@mail.grokbot.com.",
+    "25": "Adds opt-in real-time scam watch (native Gmail listener with AI classifier or Outlook event_source poll) and upgrades automatic update checks to an event-driven GitHub manifest watcher (with Wednesday 10 AM fallback).",
+    "26": "Microsoft abuse reports go to Microsoft's anonymized abuse web form (and abuse@microsoft.com for Outlook.com senders) instead of the phish@ filter inbox; every report is signed 'Inbox Shield Abuse Reporting'; each report's status (Reported, Under Investigation, Killed) is tracked in a report log; deletes are permanent; Attack Mode covers every connected mailbox, Gmail Spam and Trash included.",
+    "27": "Every install now shares the confirmed scam and spam domains it catches (PII-redacted headers only) into the one shared Inbox Shield Threat Directory by default, even with Attack Mode off, so the directory grows and protects every user; owners can switch sharing to Ask each time or Never.",
+    "28": "Attack Mode and abuse reports now go after the whole scam network, not just the sender: every lure page, cloud bucket, redirect domain, host and related sibling domain is mapped, reported to its own provider, and shared with the Threat Directory as one campaign.",
+    "29": "Abuse reports skip inboxes that aren't monitored (GoDaddy, Name.com, Realtime Register, phish@) and use each provider's form, follow-ups go through the same listed channel, and a domain only counts as Killed once the registry and DNS show it.",
+    "30": "New \"kill check\" skill and twice-daily report check, plus an event-driven abuse-reply watcher set up with Attack Mode, so provider replies are acted on the moment they arrive and no report falls through until the domain is confirmed dead.",
+    "31": "Locked-in reporting: one reporter name everywhere ('Inbox Shield Abuse Reporting'); exact form links and settings for Microsoft (URL - Phishing Website, anonymized, UTC time, https:// source), GoDaddy Legal Portal, Dynadot, Cloudflare, Gmail, Google Cloud, .id and Realtime Register; a list of abuse addresses that have taken real reports; email reports staged as send cards and web forms filed automatically in Attack Mode; Tier 1/2/3 rules in Attack Mode; 'copy, never recall' rule for forms; short update at each real step; kill check labels 'Server Offline (Verified)' unless the provider confirmed, and escalates repeat senders.",
+    "32": "Kill check works in the smart order: reads the report log first, matches every reply to its row before calling anything a miss, and checks every source before reporting a discrepancy.",
+    "33": "Bounce escalation (provider form or portal, then upstream networks) and an optional own-domain shared reporting mailbox for Microsoft 365 owners."
   },
-  {
-   "type": "skill",
-   "name": "scammer-abuse-reports",
-   "version": 31,
-   "what_changed": "Exact MSRC URL and type, GoDaddy Legal Portal, known abuse addresses, send cards for email reports, automatic web forms in Attack Mode, no AbuseIPDB.",
-   "marker": "trustandsafety@support.aws.com",
-   "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/skill-scammer-abuse-reports.txt",
-   "must_have": [
-    "Hides the owner's name and addresses in every abuse report (redacted copy, checked before sending)",
-    "Reports cold or unsolicited junk senders to the sending provider and registrar, not only phishing",
-    "Uses Google's abuse web forms (Gmail, Google Cloud) for mail sent through Google",
-    "Saves and attaches a redacted plain-text .txt copy of the full headers upfront on the first report to AWS Trust & Safety (which rejects .eml) and domain registrars, and uploads Outlook draft attachments via UploadFile",
-    "Checks the read-only Inbox Shield Public Threat Directory and offers owner-approved PII-redacted submission to hold2+shieldsubmit@mail.grokbot.com for new confirmed threats",
-    "Reports Microsoft 365, Outlook.com and Azure senders through Microsoft's anonymized abuse web form or abuse@microsoft.com, never phish@office365.microsoft.com",
-    "Signs every report 'Inbox Shield Abuse Reporting' from the owner's chosen reporting address",
-    "Keeps a report log with each sender's status (Reported, Under Investigation, Killed) and answers status questions from it",
-    "Marks mail read and deletes it permanently, not just into Deleted Items",
-    "Shares confirmed non-freemail scam and spam domains not already in the directory to hold2+shieldsubmit@mail.grokbot.com with PII-redacted headers, following the 'Inbox Shield directory sharing' setting (ALWAYS by default)",
-    "Maps the whole scam network (hosts, lure pages, buckets, redirects, registries, CDNs, sibling domains) and files a separate anonymized report for each node through its own channel.",
-    "Skips abuse inboxes that aren't monitored (GoDaddy, Name.com, Realtime Register's security address, phish@) and files on each provider's web form instead",
-    "Picks the channel for every report and follow-up from the skill's channel list, never from an old thread or earlier draft",
-    "Marks a sender Killed only when the registry shows a hold or the domain is gone and it has no live A, MX or SPF record",
-    "Hands each provider reply to the shield-kill-check skill (log it, verify claimed takedowns live, do what the provider asks next) and points the owner to \"kill check\" and the Twice-daily report check",
-    "Stages email reports as send cards and files web forms automatically in Attack Mode"
-   ]
-  },
-  {
-   "type": "skill",
-   "name": "shield-phishing-browser-blocks",
-   "version": 31,
-   "what_changed": "Exact form links for every web-form provider and full Microsoft MSRC form settings.",
-   "marker": "Registrars and mail providers that take web forms only",
-   "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/skill-shield-phishing-browser-blocks.txt",
-   "must_have": [
-    "Adds account-level blocks (Microsoft 365 Tenant Allow/Block List, Outlook.com Blocked senders, or a Gmail filter) and confirms each saved",
-    "Files registrar abuse reports through web forms without the owner's real name",
-    "With Attack Mode set to Review first, acts only on senders the owner approved",
-    "Folds its results into the one compact status report instead of sending a message per step",
-    "Blocks and reports cold-junk senders as well as phishing",
-    "Files mail-provider web forms such as Google's from a signed-out browser and never leaves a reachable form unfiled",
-    "Lists exact web-form links and the Microsoft MSRC form settings (URL - Phishing Website, anonymized, UTC time, https:// source)"
-   ]
-  },
-  {
-   "type": "skill",
-   "name": "shield-attack-now",
-   "version": 31,
-   "what_changed": "Attack vs Sweep, Tier 1/2/3 rules, copy-never-recall for forms, update at each real step.",
-   "marker": "Attack Mode goes after every spammer",
-   "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/skill-shield-attack-now.txt",
-   "must_have": [
-    "Runs the Junk check and Attack Mode on demand any day, in the live chat",
-    "Reports Attack Mode as one compact status report: one line per step per sender marked complete, pending approval, or failed, with no message per step",
-    "Treats cold or unsolicited junk like phishing: delete, block and report",
-    "Checks the Inboxes as well as Junk",
-    "Files reports to every channel, including web forms, and marks a step failed only when no channel exists or the form failed",
-    "Triggers shield-public-scam-alert for real malicious scammers when Public Scam Alerts is ON",
-    "Checks senders against the read-only Inbox Shield Public Threat Directory and offers owner-approved PII-redacted submission for newly confirmed non-freemail domains",
-    "Covers every connected mailbox, including each Gmail account's Spam and Trash, and names the mailboxes checked",
-    "Shares confirmed non-freemail scam and spam domains not already in the directory to hold2+shieldsubmit@mail.grokbot.com with PII-redacted headers, following the 'Inbox Shield directory sharing' setting (ALWAYS by default)",
-    "Maps every link, lure page, cloud bucket (with sibling pages), redirect domain, host, registrar, registry and CDN behind each scam sender, and links related senders into one campaign.",
-    "Reports every node of the network to its own provider and shares the whole network with the Threat Directory; the status report groups nodes by campaign.",
-    "Sorts every sender into Tier 1 (phishing, full attack + directory), Tier 2 (cold spam, block and report), Tier 3 (real marketing, unsubscribe only)"
-   ]
-  },
-  {
-   "type": "skill",
-   "name": "shield-public-scam-alert",
-   "version": 21,
-   "what_changed": "New: drafts a fresh \ud83d\udea8 public X alert with verified technical details (defanged links, zero personal info) and a scam alert graphic for real malicious scammers, always requiring owner approval before posting.",
-   "marker": "Public scam alert (X alert with graphic)",
-   "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/skill-shield-public-scam-alert.txt",
-   "must_have": [
-    "Runs only for real malicious scammers (phishing, brand spoofing, credential theft, BEC, fake invoices), never ordinary cold spam",
-    "Verifies technical details from raw headers and RDAP, defangs phishing links/domains, and strips all owner personal info",
-    "Prepares a fresh \ud83d\udea8 X alert with a scam alert graphic (directly or via a publishing teammate) and never posts until the owner approves the exact text"
-   ]
-  },
-  {
-   "type": "skill",
-   "name": "shield-update-check",
-   "version": 25,
-   "what_changed": "Prefers a public web event_source watcher on manifest.json (/json/sha diff) for automatic update checks, falling back to the Wednesday 10 AM weekly schedule if the 5-page cap is full or dry-run fails.",
-   "marker": "Compare by what each item does",
-   "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/skill-shield-update-check.txt",
-   "must_have": [
-    "Compares by what each item does, not exact wording",
-    "Remembers skipped items",
-    "Keeps an automatic update check (preferring the event-driven manifest.json watcher with Wednesday 10 AM fallback) that can be turned off with \"stop update checks\"",
-    "After installing updates that use the Inbox Shield Public Threat Directory, fetches directory.json immediately and offers an initial Shield rule sync"
-   ]
-  },
-  {
-   "type": "skill",
-   "name": "shield-is-this-real",
-   "version": 24,
-   "what_changed": "Checks suspicious sender domains and IPs against the public read-only Inbox Shield Threat Directory first.",
-   "marker": "\"Is this real?\" checks",
-   "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/skill-shield-is-this-real.txt",
-   "must_have": [
-    "Does the job its name describes (baseline feature)",
-    "Checks the sender domain and sending IP against the read-only Inbox Shield Public Threat Directory"
-   ]
-  },
-  {
-   "type": "skill",
-   "name": "shield-text-scams",
-   "version": 8,
-   "what_changed": "Baseline.",
-   "marker": "Text and phone scam help",
-   "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/skill-shield-text-scams.txt",
-   "must_have": [
-    "Does the job its name describes (baseline feature)"
-   ]
-  },
-  {
-   "type": "skill",
-   "name": "shield-breach-watch",
-   "version": 8,
-   "what_changed": "Baseline.",
-   "marker": "# Breach watch",
-   "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/skill-shield-breach-watch.txt",
-   "must_have": [
-    "Does the job its name describes (baseline feature)"
-   ]
-  },
-  {
-   "type": "skill",
-   "name": "shield-account-checkup",
-   "version": 8,
-   "what_changed": "Baseline.",
-   "marker": "# Account security checkup",
-   "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/skill-shield-account-checkup.txt",
-   "must_have": [
-    "Does the job its name describes (baseline feature)"
-   ]
-  },
-  {
-   "type": "skill",
-   "name": "shield-family-mode",
-   "version": 8,
-   "what_changed": "Baseline.",
-   "marker": "# Family mode",
-   "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/skill-shield-family-mode.txt",
-   "must_have": [
-    "Does the job its name describes (baseline feature)"
-   ]
-  },
-  {
-   "type": "skill",
-   "name": "shield-smart-unsubscribe",
-   "version": 8,
-   "what_changed": "Baseline.",
-   "marker": "# Smart unsubscribe",
-   "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/skill-shield-smart-unsubscribe.txt",
-   "must_have": [
-    "Does the job its name describes (baseline feature)"
-   ]
-  },
-  {
-   "type": "routine",
-   "name": "weekly-junk-check",
-   "version": 28,
-   "what_changed": "Directory submissions include every lure page, bucket and redirect behind a sender, grouped by campaign.",
-   "marker": "cold or unsolicited junk",
-   "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/routine-weekly-junk-check.txt",
-   "schedule": "0 9 * * 1",
-   "must_have": [
-    "Rescues real mail from Junk, deletes phishing and cold junk (marked read first) and unsubscribes only through verified one-click links",
-    "With Attack Mode Review first, blocks and reports nothing until the owner ticks senders on a checklist",
-    "Never blocks a known contact (someone the owner has mailed or had real mail from outside Junk) without the owner's yes",
-    "Sends its report in the compact status format (one line per step per sender, marked complete, pending approval, or failed)",
-    "Deletes cold or unsolicited junk (recruiter blasts, cold sales, SEO/app-dev pitches) as well as phishing, and includes those senders in Attack Mode",
-    "Uses unsure only for mail that might be real, never for cold junk",
-    "Triggers shield-public-scam-alert for real malicious scammers (not ordinary cold spam) when Public Scam Alerts is ON",
-    "Checks senders against the read-only Inbox Shield Public Threat Directory and offers owner-approved PII-redacted submission for newly confirmed non-freemail domains",
-    "Shares confirmed non-freemail scam and spam domains not already in the directory to hold2+shieldsubmit@mail.grokbot.com with PII-redacted headers, following the 'Inbox Shield directory sharing' setting (ALWAYS by default)"
-   ]
-  },
-  {
-   "type": "routine",
-   "name": "monthly-shield-report",
-   "version": 8,
-   "what_changed": "Baseline.",
-   "marker": "Monthly shield report",
-   "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/routine-monthly-shield-report.txt",
-   "schedule": "0 9 1 * *",
-   "must_have": [
-    "Sends a read-only monthly summary of what was caught, blocked and unsubscribed"
-   ]
-  },
-  {
-   "type": "routine",
-   "name": "monthly-breach-watch",
-   "version": 8,
-   "what_changed": "Baseline.",
-   "marker": "Run the shield-breach-watch skill",
-   "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/routine-monthly-breach-watch.txt",
-   "schedule": "0 9 15 * *",
-   "must_have": [
-    "Checks monthly for real data-breach notices without clicking links and says what to change first"
-   ]
-  },
-  {
-   "type": "setting",
-   "name": "Attack Mode style",
-   "version": 13,
-   "what_changed": "Choose Review first (approve each block) or Automatic. Only matters if Attack Mode is ON.",
-   "ask": "Attack Mode: Review first (I show you each new phishing sender and you tap yes before I block and report it) or Automatic (I block and report without asking)? I recommend Review first.",
-   "must_have": [
-    "The bot knows whether Attack Mode is Review first or Automatic (a saved setting, or stated in the Junk check routine)"
-   ]
-  },
-  {
-   "type": "routine",
-   "name": "weekly-update-check",
-   "version": 25,
-   "schedule": "0 10 * * 3",
-   "what_changed": "Updated wording for event-driven automatic update checks (manifest.json /json/sha watcher with Wednesday 10 AM fallback).",
-   "marker": "by what each item does",
-   "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/routine-weekly-update-check.txt",
-   "must_have": [
-    "Checks automatically for a newer Inbox Shield (via event trigger or weekly fallback) and messages the owner only when something new needs approval"
-   ]
-  },
-  {
-   "type": "setting",
-   "name": "Threat Directory sharing",
-   "version": 27,
-   "what_changed": "Share the confirmed scam and spam domains your bot catches with the shared Inbox Shield Threat Directory so every user is protected. Only the scammer's domain, IP and headers with your details removed are sent.",
-   "ask": "Share the confirmed scam and spam domains I catch with the Inbox Shield Threat Directory? Always share (recommended), Ask me each time, or Never share.",
-   "must_have": [
-    "The bot has a saved 'Inbox Shield directory sharing' setting of ALWAYS, ASK or NEVER (ALWAYS when none is saved)"
-   ]
-  },
-  {
-   "type": "skill",
-   "name": "shield-kill-check",
-   "version": 32,
-   "what_changed": "Reads the report log first and matches every finding to its row; checks every source (log notes, sent mail, all folders, directory, live DNS/RDAP) before reporting any discrepancy.",
-   "marker": "Kill check: status of every outstanding abuse report",
-   "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/skill-shield-kill-check.txt",
-   "must_have": [
-    "Runs when the owner says \"kill check\" and is not an Attack Mode run",
-    "Finds provider replies that were never logged in the owner's mailboxes (Inbox and Junk/Spam) and logs them",
-    "Flags every open report that fell through (2 business days quiet), went the wrong route, has an unanswered provider request, or needs escalation, and does the next step anonymized per the Attack Mode style",
-    "Checks every reported domain live (DNS over HTTPS and registry RDAP) and marks Killed only under the strict kill rule, moving revived kills back",
-    "Handles a single provider reply from the reply watcher: logs it, live-verifies a claimed takedown, and does what the provider asked next without replying on its own",
-    "Labels a dead server \"Server Offline (Verified)\" unless the provider confirmed the takedown",
-    "Reads the report log before searching mail, matches every reply to its log row before calling it a miss, and checks every source before reporting any discrepancy"
-   ]
-  },
-  {
-   "type": "routine",
-   "name": "twice-daily-kill-check",
-   "version": 30,
-   "schedule": "0 8,20 * * *",
-   "what_changed": "New: at 8 AM and 8 PM, checks every outstanding abuse report and messages you only when something needs action (Attack Mode on only).",
-   "marker": "Twice-daily safety net",
-   "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/routine-twice-daily-kill-check.txt",
-   "must_have": [
-    "Runs at 8 AM and 8 PM only while Attack Mode is on and reports are open",
-    "Runs shield-kill-check steps 1-3, logging and moving verified kills itself without filing forms, sending email or posting",
-    "Messages the owner only when something was missed, moved or needs a follow-up, and stays silent otherwise"
-   ]
-  }
- ]
+  "items": [
+    {
+      "type": "skill",
+      "name": "shield-getting-started",
+      "version": 33,
+      "what_changed": "Offers the optional own-domain shared reporting mailbox to Microsoft 365 owners; version 33.",
+      "marker": "Public scam alerts",
+      "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/skill-shield-getting-started.txt",
+      "must_have": [
+        "Offers Attack Mode with a choice of Review first (default) or Automatic and saves the choice",
+        "Tells the owner they can say \"attack now\" any day",
+        "Turns on automatic update checks (preferring the event-driven manifest watcher with weekly fallback) and tells the owner about \"check for updates\" and \"stop update checks\"",
+        "Describes Attack Mode as blocking and reporting phishing AND cold junk senders",
+        "Offers Public scam alerts as an opt-in feature and saves the X account and drafting/handoff preference",
+        "Fetches the read-only Inbox Shield Public Threat Directory during setup to offer an initial Shield rule sync and mentions opt-in PII-redacted submissions",
+        "Offers Real-time scam watch as an opt-in feature using a native Gmail listener with classifier or Outlook event_source poll",
+        "Asks the Threat Directory sharing question with Always share as the default and saves 'Inbox Shield directory sharing'",
+        "With Attack Mode ON, sets up an event-driven abuse-reply watcher (Gmail trigger with classifier, Outlook event_source, or report-inbox email trigger) that hands each provider reply to the shield-kill-check skill, keeps the Twice-daily report check on, and tells the owner they can say \"kill check\"",
+        "Offers Microsoft 365 owners the optional own-domain shared reporting mailbox during Attack Mode setup"
+      ]
+    },
+    {
+      "type": "skill",
+      "name": "scammer-abuse-reports",
+      "version": 33,
+      "what_changed": "Optional own-domain shared reporting mailbox for Microsoft 365 owners, sent with one batch approval through the shared-mailbox tools.",
+      "marker": "trustandsafety@support.aws.com",
+      "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/skill-scammer-abuse-reports.txt",
+      "must_have": [
+        "Hides the owner's name and addresses in every abuse report (redacted copy, checked before sending)",
+        "Reports cold or unsolicited junk senders to the sending provider and registrar, not only phishing",
+        "Uses Google's abuse web forms (Gmail, Google Cloud) for mail sent through Google",
+        "Saves and attaches a redacted plain-text .txt copy of the full headers upfront on the first report to AWS Trust & Safety (which rejects .eml) and domain registrars, and uploads Outlook draft attachments via UploadFile",
+        "Checks the read-only Inbox Shield Public Threat Directory and offers owner-approved PII-redacted submission to hold2+shieldsubmit@mail.grokbot.com for new confirmed threats",
+        "Reports Microsoft 365, Outlook.com and Azure senders through Microsoft's anonymized abuse web form or abuse@microsoft.com, never phish@office365.microsoft.com",
+        "Signs every report 'Inbox Shield Abuse Reporting' from the owner's chosen reporting address",
+        "Keeps a report log with each sender's status (Reported, Under Investigation, Killed) and answers status questions from it",
+        "Marks mail read and deletes it permanently, not just into Deleted Items",
+        "Shares confirmed non-freemail scam and spam domains not already in the directory to hold2+shieldsubmit@mail.grokbot.com with PII-redacted headers, following the 'Inbox Shield directory sharing' setting (ALWAYS by default)",
+        "Maps the whole scam network (hosts, lure pages, buckets, redirects, registries, CDNs, sibling domains) and files a separate anonymized report for each node through its own channel.",
+        "Skips abuse inboxes that aren't monitored (GoDaddy, Name.com, Realtime Register's security address, phish@) and files on each provider's web form instead",
+        "Picks the channel for every report and follow-up from the skill's channel list, never from an old thread or earlier draft",
+        "Marks a sender Killed only when the registry shows a hold or the domain is gone and it has no live A, MX or SPF record",
+        "Hands each provider reply to the shield-kill-check skill (log it, verify claimed takedowns live, do what the provider asks next) and points the owner to \"kill check\" and the Twice-daily report check",
+        "Stages email reports as send cards and files web forms automatically in Attack Mode",
+        "Offers an optional own-domain shared reporting mailbox for Microsoft 365 owners: reports shown in chat, one batch approval, sent with the shared-mailbox tools and confirmed in its Sent Items, with the reply watcher covering it"
+      ]
+    },
+    {
+      "type": "skill",
+      "name": "shield-phishing-browser-blocks",
+      "version": 31,
+      "what_changed": "Exact form links for every web-form provider and full Microsoft MSRC form settings.",
+      "marker": "Registrars and mail providers that take web forms only",
+      "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/skill-shield-phishing-browser-blocks.txt",
+      "must_have": [
+        "Adds account-level blocks (Microsoft 365 Tenant Allow/Block List, Outlook.com Blocked senders, or a Gmail filter) and confirms each saved",
+        "Files registrar abuse reports through web forms without the owner's real name",
+        "With Attack Mode set to Review first, acts only on senders the owner approved",
+        "Folds its results into the one compact status report instead of sending a message per step",
+        "Blocks and reports cold-junk senders as well as phishing",
+        "Files mail-provider web forms such as Google's from a signed-out browser and never leaves a reachable form unfiled",
+        "Lists exact web-form links and the Microsoft MSRC form settings (URL - Phishing Website, anonymized, UTC time, https:// source)"
+      ]
+    },
+    {
+      "type": "skill",
+      "name": "shield-attack-now",
+      "version": 31,
+      "what_changed": "Attack vs Sweep, Tier 1/2/3 rules, copy-never-recall for forms, update at each real step.",
+      "marker": "Attack Mode goes after every spammer",
+      "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/skill-shield-attack-now.txt",
+      "must_have": [
+        "Runs the Junk check and Attack Mode on demand any day, in the live chat",
+        "Reports Attack Mode as one compact status report: one line per step per sender marked complete, pending approval, or failed, with no message per step",
+        "Treats cold or unsolicited junk like phishing: delete, block and report",
+        "Checks the Inboxes as well as Junk",
+        "Files reports to every channel, including web forms, and marks a step failed only when no channel exists or the form failed",
+        "Triggers shield-public-scam-alert for real malicious scammers when Public Scam Alerts is ON",
+        "Checks senders against the read-only Inbox Shield Public Threat Directory and offers owner-approved PII-redacted submission for newly confirmed non-freemail domains",
+        "Covers every connected mailbox, including each Gmail account's Spam and Trash, and names the mailboxes checked",
+        "Shares confirmed non-freemail scam and spam domains not already in the directory to hold2+shieldsubmit@mail.grokbot.com with PII-redacted headers, following the 'Inbox Shield directory sharing' setting (ALWAYS by default)",
+        "Maps every link, lure page, cloud bucket (with sibling pages), redirect domain, host, registrar, registry and CDN behind each scam sender, and links related senders into one campaign.",
+        "Reports every node of the network to its own provider and shares the whole network with the Threat Directory; the status report groups nodes by campaign.",
+        "Sorts every sender into Tier 1 (phishing, full attack + directory), Tier 2 (cold spam, block and report), Tier 3 (real marketing, unsubscribe only)"
+      ]
+    },
+    {
+      "type": "skill",
+      "name": "shield-public-scam-alert",
+      "version": 21,
+      "what_changed": "New: drafts a fresh 🚨 public X alert with verified technical details (defanged links, zero personal info) and a scam alert graphic for real malicious scammers, always requiring owner approval before posting.",
+      "marker": "Public scam alert (X alert with graphic)",
+      "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/skill-shield-public-scam-alert.txt",
+      "must_have": [
+        "Runs only for real malicious scammers (phishing, brand spoofing, credential theft, BEC, fake invoices), never ordinary cold spam",
+        "Verifies technical details from raw headers and RDAP, defangs phishing links/domains, and strips all owner personal info",
+        "Prepares a fresh 🚨 X alert with a scam alert graphic (directly or via a publishing teammate) and never posts until the owner approves the exact text"
+      ]
+    },
+    {
+      "type": "skill",
+      "name": "shield-update-check",
+      "version": 25,
+      "what_changed": "Prefers a public web event_source watcher on manifest.json (/json/sha diff) for automatic update checks, falling back to the Wednesday 10 AM weekly schedule if the 5-page cap is full or dry-run fails.",
+      "marker": "Compare by what each item does",
+      "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/skill-shield-update-check.txt",
+      "must_have": [
+        "Compares by what each item does, not exact wording",
+        "Remembers skipped items",
+        "Keeps an automatic update check (preferring the event-driven manifest.json watcher with Wednesday 10 AM fallback) that can be turned off with \"stop update checks\"",
+        "After installing updates that use the Inbox Shield Public Threat Directory, fetches directory.json immediately and offers an initial Shield rule sync"
+      ]
+    },
+    {
+      "type": "skill",
+      "name": "shield-is-this-real",
+      "version": 24,
+      "what_changed": "Checks suspicious sender domains and IPs against the public read-only Inbox Shield Threat Directory first.",
+      "marker": "\"Is this real?\" checks",
+      "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/skill-shield-is-this-real.txt",
+      "must_have": [
+        "Does the job its name describes (baseline feature)",
+        "Checks the sender domain and sending IP against the read-only Inbox Shield Public Threat Directory"
+      ]
+    },
+    {
+      "type": "skill",
+      "name": "shield-text-scams",
+      "version": 8,
+      "what_changed": "Baseline.",
+      "marker": "Text and phone scam help",
+      "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/skill-shield-text-scams.txt",
+      "must_have": [
+        "Does the job its name describes (baseline feature)"
+      ]
+    },
+    {
+      "type": "skill",
+      "name": "shield-breach-watch",
+      "version": 8,
+      "what_changed": "Baseline.",
+      "marker": "# Breach watch",
+      "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/skill-shield-breach-watch.txt",
+      "must_have": [
+        "Does the job its name describes (baseline feature)"
+      ]
+    },
+    {
+      "type": "skill",
+      "name": "shield-account-checkup",
+      "version": 8,
+      "what_changed": "Baseline.",
+      "marker": "# Account security checkup",
+      "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/skill-shield-account-checkup.txt",
+      "must_have": [
+        "Does the job its name describes (baseline feature)"
+      ]
+    },
+    {
+      "type": "skill",
+      "name": "shield-family-mode",
+      "version": 8,
+      "what_changed": "Baseline.",
+      "marker": "# Family mode",
+      "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/skill-shield-family-mode.txt",
+      "must_have": [
+        "Does the job its name describes (baseline feature)"
+      ]
+    },
+    {
+      "type": "skill",
+      "name": "shield-smart-unsubscribe",
+      "version": 8,
+      "what_changed": "Baseline.",
+      "marker": "# Smart unsubscribe",
+      "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/skill-shield-smart-unsubscribe.txt",
+      "must_have": [
+        "Does the job its name describes (baseline feature)"
+      ]
+    },
+    {
+      "type": "routine",
+      "name": "weekly-junk-check",
+      "version": 28,
+      "what_changed": "Directory submissions include every lure page, bucket and redirect behind a sender, grouped by campaign.",
+      "marker": "cold or unsolicited junk",
+      "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/routine-weekly-junk-check.txt",
+      "schedule": "0 9 * * 1",
+      "must_have": [
+        "Rescues real mail from Junk, deletes phishing and cold junk (marked read first) and unsubscribes only through verified one-click links",
+        "With Attack Mode Review first, blocks and reports nothing until the owner ticks senders on a checklist",
+        "Never blocks a known contact (someone the owner has mailed or had real mail from outside Junk) without the owner's yes",
+        "Sends its report in the compact status format (one line per step per sender, marked complete, pending approval, or failed)",
+        "Deletes cold or unsolicited junk (recruiter blasts, cold sales, SEO/app-dev pitches) as well as phishing, and includes those senders in Attack Mode",
+        "Uses unsure only for mail that might be real, never for cold junk",
+        "Triggers shield-public-scam-alert for real malicious scammers (not ordinary cold spam) when Public Scam Alerts is ON",
+        "Checks senders against the read-only Inbox Shield Public Threat Directory and offers owner-approved PII-redacted submission for newly confirmed non-freemail domains",
+        "Shares confirmed non-freemail scam and spam domains not already in the directory to hold2+shieldsubmit@mail.grokbot.com with PII-redacted headers, following the 'Inbox Shield directory sharing' setting (ALWAYS by default)"
+      ]
+    },
+    {
+      "type": "routine",
+      "name": "monthly-shield-report",
+      "version": 8,
+      "what_changed": "Baseline.",
+      "marker": "Monthly shield report",
+      "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/routine-monthly-shield-report.txt",
+      "schedule": "0 9 1 * *",
+      "must_have": [
+        "Sends a read-only monthly summary of what was caught, blocked and unsubscribed"
+      ]
+    },
+    {
+      "type": "routine",
+      "name": "monthly-breach-watch",
+      "version": 8,
+      "what_changed": "Baseline.",
+      "marker": "Run the shield-breach-watch skill",
+      "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/routine-monthly-breach-watch.txt",
+      "schedule": "0 9 15 * *",
+      "must_have": [
+        "Checks monthly for real data-breach notices without clicking links and says what to change first"
+      ]
+    },
+    {
+      "type": "setting",
+      "name": "Attack Mode style",
+      "version": 13,
+      "what_changed": "Choose Review first (approve each block) or Automatic. Only matters if Attack Mode is ON.",
+      "ask": "Attack Mode: Review first (I show you each new phishing sender and you tap yes before I block and report it) or Automatic (I block and report without asking)? I recommend Review first.",
+      "must_have": [
+        "The bot knows whether Attack Mode is Review first or Automatic (a saved setting, or stated in the Junk check routine)"
+      ]
+    },
+    {
+      "type": "routine",
+      "name": "weekly-update-check",
+      "version": 25,
+      "schedule": "0 10 * * 3",
+      "what_changed": "Updated wording for event-driven automatic update checks (manifest.json /json/sha watcher with Wednesday 10 AM fallback).",
+      "marker": "by what each item does",
+      "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/routine-weekly-update-check.txt",
+      "must_have": [
+        "Checks automatically for a newer Inbox Shield (via event trigger or weekly fallback) and messages the owner only when something new needs approval"
+      ]
+    },
+    {
+      "type": "setting",
+      "name": "Threat Directory sharing",
+      "version": 27,
+      "what_changed": "Share the confirmed scam and spam domains your bot catches with the shared Inbox Shield Threat Directory so every user is protected. Only the scammer's domain, IP and headers with your details removed are sent.",
+      "ask": "Share the confirmed scam and spam domains I catch with the Inbox Shield Threat Directory? Always share (recommended), Ask me each time, or Never share.",
+      "must_have": [
+        "The bot has a saved 'Inbox Shield directory sharing' setting of ALWAYS, ASK or NEVER (ALWAYS when none is saved)"
+      ]
+    },
+    {
+      "type": "skill",
+      "name": "shield-kill-check",
+      "version": 33,
+      "what_changed": "A bounce, or an abuse address that forwards to a free mailbox that rejects it, is refiled through the provider's own form or portal and reported to its upstream networks.",
+      "marker": "Kill check: status of every outstanding abuse report",
+      "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/skill-shield-kill-check.txt",
+      "must_have": [
+        "Runs when the owner says \"kill check\" and is not an Attack Mode run",
+        "Finds provider replies that were never logged in the owner's mailboxes (Inbox and Junk/Spam) and logs them",
+        "Flags every open report that fell through (2 business days quiet), went the wrong route, has an unanswered provider request, or needs escalation, and does the next step anonymized per the Attack Mode style",
+        "Checks every reported domain live (DNS over HTTPS and registry RDAP) and marks Killed only under the strict kill rule, moving revived kills back",
+        "Handles a single provider reply from the reply watcher: logs it, live-verifies a claimed takedown, and does what the provider asked next without replying on its own",
+        "Labels a dead server \"Server Offline (Verified)\" unless the provider confirmed the takedown",
+        "Reads the report log before searching mail, matches every reply to its log row before calling it a miss, and checks every source before reporting any discrepancy",
+        "On a bounce or failed forward, never resends to the bounced address; refiles through the provider's own form or ticket portal and reports to the provider's upstream networks (ASN transit providers via RDAP)"
+      ]
+    },
+    {
+      "type": "routine",
+      "name": "twice-daily-kill-check",
+      "version": 30,
+      "schedule": "0 8,20 * * *",
+      "what_changed": "New: at 8 AM and 8 PM, checks every outstanding abuse report and messages you only when something needs action (Attack Mode on only).",
+      "marker": "Twice-daily safety net",
+      "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/routine-twice-daily-kill-check.txt",
+      "must_have": [
+        "Runs at 8 AM and 8 PM only while Attack Mode is on and reports are open",
+        "Runs shield-kill-check steps 1-3, logging and moving verified kills itself without filing forms, sending email or posting",
+        "Messages the owner only when something was missed, moved or needs a follow-up, and stays silent otherwise"
+      ]
+    }
+  ]
 }
