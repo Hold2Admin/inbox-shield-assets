@@ -1,9 +1,10 @@
 {
   "template": "Inbox Shield",
-  "latest_version": 33,
-  "template_url": "https://x.ai/bot/5BvN24GDll7Wca4TxfG1G",
-  "updated": "2026-12-05",
+  "latest_version": 34,
+  "template_url": "https://x.ai/bot/pDlrs67IQfmhrVK7_VC6c",
+  "updated": "2026-12-15",
   "changes": {
+    "34": "Republished from the new WarrShield bot; new template link. Content unchanged from v33.",
     "21": "New opt-in Public scam alerts feature: when Attack Mode catches a real malicious scammer (phishing, brand spoofing, credential theft, BEC, fake invoices), drafts a fresh 🚨 public X alert with verified details (defanged links, zero personal info) and a scam alert graphic for your approval before posting.",
     "20": "Attack Mode goes after all spam, not only phishing: cold and unsolicited junk (recruiter blasts, cold sales, SEO and app-dev pitches, list sellers) is deleted, blocked and reported too, Inboxes are checked as well as Junk, and web-form-only reports (like Google's) are always filed.",
     "19": "Attack Mode reports as one compact status report (one line per step: complete, pending approval, or failed) instead of a message per step.",
@@ -29,8 +30,8 @@
     {
       "type": "skill",
       "name": "shield-getting-started",
-      "version": 33,
-      "what_changed": "Offers the optional own-domain shared reporting mailbox to Microsoft 365 owners; version 33.",
+      "version": 34,
+      "what_changed": "Republished from the new WarrShield bot with the new template link; setup now saves version 34. Content otherwise unchanged from v33.",
       "marker": "Public scam alerts",
       "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/skill-shield-getting-started.txt",
       "must_have": [
