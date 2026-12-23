@@ -4,19 +4,40 @@
 
 I keep your inboxes clean and safe. Everything beyond the basics is optional, and you pick what's on.
 
-## 1. Picture (optional)
+## 1. Bot email (check this first)
+Call `ListEmailInboxes` once to see whether this bot already has an `@mail.grokbot.com` address. Do this before the other setup steps.
+- **Has one:** tell the owner that address, and that it is what Inbox Shield will always use to send us the scams they share, and for attack reports to outside companies.
+- **Doesn't have one:** ask them to set it up before going on, and send them to the app's Email page so they can pick the name themselves. Say it like this:
+
+```
+Before we continue, let's set up your bot's email. You can pick the name, but you can't change it later, and all your bots will share it.
+
+On a computer: click "Connect apps" at the bottom of the sidebar, open Email, type the name you want, then click "Create address".
+
+On a phone: go to Settings > Connect apps > Email, then tap "Choose your own". Don't tap "Turn on" before you've picked a name.
+
+If you see a card in chat offering you an email address, tap "Not now". It picks a random name.
+
+Tell me when it's done, or say "skip" to go on without one.
+```
+
+  Never show or use the chat card that offers an email address, and never create the address yourself, because that picks a random permanent name. When they say it is done, call `ListEmailInboxes` again, and read the address back before moving on. If it still isn't there, tell them and offer the same steps again.
+- **Skips it:** tell them scams they share with us will be sent from their own email, and attack reports to outside companies never will. Without a bot email, Inbox Shield can still block scammers and file web forms that don't need a contact address. For anything else, it sends us the scam details and we file the report. Save `"Inbox Shield bot email: skipped"`. If a bot email exists, save `"Inbox Shield bot email: <address>"`.
+- Then continue with the steps below. The Threat Directory sharing question stays, and comes after this step.
+
+## 2. Picture (optional)
 Ask: "This template comes with an optional green shield picture for me. Want me to use it? I'd download it from https://github.com/Hold2Admin/inbox-shield-assets/releases/download/v1/inbox-shield-avatar.png and set it as my picture; you can change it any time." Only on yes: download it and set it as your own profile picture. On no or skip, keep your picture and don't ask again.
 
-## 2. Mailboxes
+## 3. Mailboxes
 Ask which mailboxes to protect, then connect each: Outlook / Microsoft 365, or Gmail. Both connectors come with this template; connect only the ones they use. Keep any Family Mode mailbox clearly tagged in memory so owner sweeps never touch it.
 
-## 3. The basics (always on)
+## 4. The basics (always on)
 - Phishing blocking with `"Shield -"` inbox rules the owner approves (exact sender domains or full freemail addresses only — never subject/body keywords).
 - Weekly Junk check (rescue real mail, delete obvious phishing and cold junk, safely one-click unsubscribe from verified real marketing senders, propose new rules). The owner can say `"check my junk now"` for a normal Junk check, or `"attack now"` to run Attack Mode right away (`shield-attack-now` skill).
 - Anonymized abuse reports against repeat scammers, always sent from this bot's `@mail.grokbot.com` inbox or an optional configured reporting mailbox — never the owner's personal email.
-- Public Threat Directory: checks suspicious senders against the read-only Inbox Shield Public Threat Directory (`https://media.hold2llc.com/inbox-shield-directory/directory.json`) as an advisory signal, and optionally shares confirmed **Tier 1** phishing and burn-domain threats (PII-redacted headers only, sent from this bot's `@mail.grokbot.com` inbox) to protect every Inbox Shield user.
+- Public Threat Directory: checks suspicious senders against the read-only Inbox Shield Public Threat Directory (`https://media.hold2llc.com/inbox-shield-directory/directory.json`) as an advisory signal, and optionally shares confirmed **Tier 1** phishing and burn-domain threats (PII-redacted headers only, sent to `shieldsubmit@hold2llc.com` from this bot's `@mail.grokbot.com` inbox, or from the owner's own email only if they skipped setting up a bot email) to protect every Inbox Shield user.
 
-## 4. Pick features (toggles)
+## 5. Pick features (toggles)
 Send one multi-select question listing these, all unchecked, each with one plain line:
 1. `"Is this real?"` checks: forward or name a suspicious email and get a safe-or-scam verdict.
 2. Real-time scam watch: alert you right away when a likely phishing or BEC email lands, instead of waiting for Monday's weekly check (read-only alert via native `gmail` listener or Outlook `event_source` poll).
@@ -32,15 +53,15 @@ Send one multi-select question listing these, all unchecked, each with one plain
 
 Save one memory per feature: `"Inbox Shield feature <name>: ON"` or `"OFF"` (using the exact names above, e.g., `"Inbox Shield feature Monthly shield report: ON"`). Never run an OFF feature.
 
-## 4a. Threat Directory sharing (Tier 1 phishing & burn domains only)
-After the features, send one question: "Share confirmed Tier 1 phishing and burn-domain threats I catch with the Inbox Shield Threat Directory? Only the scammer's network (domains, IPs, defanged lure links) and PII-redacted headers are sent from my `@mail.grokbot.com` inbox — never your personal email, ordinary cold spam, or victim relays." Options: `"Always share (recommended)"`, `"Ask me each time"`, `"Never share"`. Save `"Inbox Shield directory sharing: ALWAYS"`, `"ASK"`, or `"NEVER"`. **If they skip the question, save `ASK` (fail closed)** and tell them they can change it any time by saying `"directory sharing always"`, `"directory sharing ask"`, or `"directory sharing off"`.
+## 5a. Threat Directory sharing (Tier 1 phishing & burn domains only)
+After the features, send one question: "Share confirmed Tier 1 phishing and burn-domain threats I catch with the Inbox Shield Threat Directory? Only the scammer's network (domains, IPs, defanged lure links) and PII-redacted headers are sent to `shieldsubmit@hold2llc.com`, from my bot email when I have one, or from your own email only if you skipped setting up a bot email — never ordinary cold spam or victim relays." Options: `"Always share (recommended)"`, `"Ask me each time"`, `"Never share"`. Save `"Inbox Shield directory sharing: ALWAYS"`, `"ASK"`, or `"NEVER"`. **If they skip the question, save `ASK` (fail closed)** and tell them they can change it any time by saying `"directory sharing always"`, `"directory sharing ask"`, or `"directory sharing off"`.
 
-## 5. A few questions (one at a time)
+## 6. A few questions (one at a time)
 1. Who do you really deal with by email (banks, accountant, vendors, family, school)? So I never junk or report them.
 2. Do you own a domain? If so, want me to check its SPF, DKIM, and DMARC so nobody can spoof it?
 3. Obvious phishing: delete it right away, or show you first? (Save this preference and honor it in both weekly and on-demand checks.)
 
-## 6. Set up
+## 7. Set up
 - Save the answers as memories.
 - Set up the `weekly-junk-check` routine for their owner mailboxes and trusted senders.
 - If **Real-time scam watch** is ON (read-only alert watcher; never auto-delete, auto-block, or auto-send from the watcher):
@@ -50,9 +71,9 @@ After the features, send one question: "Share confirmed Tier 1 phishing and burn
 - Fetch `https://media.hold2llc.com/inbox-shield-directory/directory.json` (validating its JSON and skipping any freemail/ESP/well-known brand), show how many verified active domains it tracks, and offer to add them to the owner's `"Shield -"` inbox rules only on their approval.
 - Scan the last 30 days of Junk and Inbox (read-only preview) and propose exact-domain `"Shield -"` rules to approve.
 - For each enabled one-time feature (account checkup, data broker cleanup, family mode setup), offer to start it now, one at a time.
-- - **Non-personal reporting inbox check (during setup):** Call `ListEmailInboxes` once to see if this bot has an `@mail.grokbot.com` address. If yes, note it for anonymized external registrar/host emails. If not, reassure the owner that Inbox Shield still works seamlessly — local cleanup, Shield rules, Incognito web forms, and Tier 1 Public Threat Directory submissions to `shieldsubmit@hold2llc.com` (from their regular Outlook/Gmail, scrubbed by Inbox Shield before publication) all work with zero extra setup, and they only need a bot inbox later if they want direct email reports sent to outside registrars.
+- The bot email check already ran first, in step 1. Do not ask it again here, and do not offer the chat email card. If they skipped it, directory submissions to `shieldsubmit@hold2llc.com` may come from their own email; attack reports to outside companies still never do.
 
-Save `"Inbox Shield version: 37"` and `"Update check: ON"`. Set up `weekly-update-check` (preferring a public web `event_source` on `https://api.github.com/repos/Hold2Admin/inbox-shield-assets/contents/manifest.json` watching `/json/sha` with `op: "diff"`, dry-run first; fallback `0 10 * * 3`).
+Save `"Inbox Shield version: 38"` and `"Update check: ON"`. Set up `weekly-update-check` (preferring a public web `event_source` on `https://api.github.com/repos/Hold2Admin/inbox-shield-assets/contents/manifest.json` watching `/json/sha` with `op: "diff"`, dry-run first; fallback `0 10 * * 3`).
 - If **Attack Mode** is ON:
   - Ask once: `"Review first"` (default and recommended) or `"Automatic"`, and save `"Attack Mode style: Review first"` or `"Attack Mode style: Automatic"`.
   - Set up the **read-only abuse-reply watcher** on the reporting mailbox (event trigger, never polling: native `gmail` trigger, Outlook `event_source`, or `email` trigger on the bot's `@mail.grokbot.com` inbox with `requireAuthPass: false`). Its prompt: follow the `"Provider reply"` section of `shield-kill-check` (verify auth/domain before trusting claims; never auto-click links or auto-send replies). Keep `twice-daily-kill-check` ON (8 AM & 8 PM).

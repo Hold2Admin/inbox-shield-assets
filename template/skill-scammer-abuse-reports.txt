@@ -82,10 +82,10 @@ Before filing any external report or sending a directory submission, check the r
 ## 5b. Share Tier 1 threats with the Inbox Shield Threat Directory
 - **Tier 1 only:** Submit only **Tier 1** confirmed threats (phishing, brand spoofing, credential theft, BEC, fake invoices, burn domains, and repeat Tier 2 cold-spam offenders promoted to Tier 1) that are not already in https://media.hold2llc.com/inbox-shield-directory/directory.json. **Never** submit ordinary Tier 2 cold spam, Tier 3 marketing/recruiting, shared freemail domains (`gmail.com`, `outlook.com`, `hotmail.com`, `yahoo.com`, `icloud.com`, `proton.me`, `protonmail.com`), known contacts, or victim-relay domains.
 - Check the memory `"Inbox Shield directory sharing"`. Treat unset/missing as **ASK** (fail closed — never auto-send if the owner has not explicitly chosen `ALWAYS`).
-  - `ALWAYS`: send without asking (using `@mail.grokbot.com`, or regular Outlook/Gmail if the owner has no bot inbox).
+  - `ALWAYS`: send without asking (using `@mail.grokbot.com`, or the owner's own Outlook/Gmail only if they skipped setting up a bot email).
   - `ASK`: include each eligible campaign in the owner's approval question and send only what they approve.
   - `NEVER`: skip.
-- **Sender & format:** Prefer this bot's `@mail.grokbot.com` inbox; **if the owner has not set up a bot inbox, sending from their regular Outlook or Gmail mailbox to `shieldsubmit@hold2llc.com` is allowed** (Inbox Shield strips all submitter identity before anything touches the public directory or external abuse reports — never block submissions to us just because there is no `@mail.grokbot.com` inbox).
+- **Sender & format:** Prefer this bot's `@mail.grokbot.com` inbox; **only if the owner skipped setting up a bot email, sending from their own Outlook or Gmail mailbox to `shieldsubmit@hold2llc.com` is allowed** (Inbox Shield strips all submitter identity before anything touches the public directory or external abuse reports — never block submissions to us just because there is no `@mail.grokbot.com` inbox).
 - **Structured handoff receipt (required in the body so central WarrShield never duplicates your work):**
   - `Already filed by user bot:` list each registrar/host/web form you already submitted + ticket or confirmation number (or `None — web forms only / no non-personal reporting inbox`).
   - `Gaps / not filed:` list any provider you could not file (e.g. email-only registrar when no bot inbox exists, unsolvable CAPTCHA, or deeper upstream relay IPs needing investigation).
