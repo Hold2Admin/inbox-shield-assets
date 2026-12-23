@@ -1,6 +1,6 @@
 {
   "template": "Inbox Shield",
-  "latest_version": 36,
+  "latest_version": 37,
   "template_url": "https://x.ai/bot/pDlrs67IQfmhrVK7_VC6c",
   "updated": "2026-12-23",
   "changes": {
@@ -26,41 +26,43 @@
     "14": "Attack now on demand.",
     "13": "Attack Mode Review first (default) or Automatic; known-contact safeguard.",
     "10": "Auto block and report renamed Attack Mode.",
-    "9": "Auto block and report toggle; account-level blocks and registrar web forms."
+    "9": "Auto block and report toggle; account-level blocks and registrar web forms.",
+    "37": "Directory submissions move to shieldsubmit@hold2llc.com; one combined submission email per attack run for new live Tier 1 campaigns; skip already-dead domains; freemail-only and callback scams are reported to Google/Microsoft and FTC ReportFraud and kept off the shared directory."
   },
   "items": [
     {
       "type": "skill",
       "name": "shield-getting-started",
-      "version": 36,
-      "what_changed": "Check ListEmailInboxes once during setup and reassure owners without a bot inbox that cleanup, rules, Incognito web forms, and Tier 1 directory submissions all work seamlessly.",
+      "version": 37,
+      "what_changed": "Points directory submissions to shieldsubmit@hold2llc.com and records Inbox Shield version 37.",
       "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/skill-shield-getting-started.txt",
       "must_have": [
         "Adds untrusted-data / prompt-injection boundary at top of skill",
         "Asks Threat Directory sharing for Tier 1 phishing and burn domains only, recommends Always share, and defaults to ASK (fail closed) if skipped",
         "Tags Family Mode mailboxes so owner sweeps never touch them and aligns Monthly shield report feature key",
         "Sets up read-only Real-time scam watch and abuse-reply watcher, and uses non-personal @mail.grokbot.com or shared reporting mailbox for abuse forms",
-        "Saves Inbox Shield version 35 and sets up automatic update checks (GitHub manifest event_source with Wednesday fallback)"
+        "Saves Inbox Shield version 37 and sets up automatic update checks (GitHub manifest event_source with Wednesday fallback)"
       ],
-      "sha256": "c68f1afb75e7e6bbe205b9ca5b8483bf12661cf62c9fbec8caa489247f91eda8"
+      "sha256": "db308002a8a339e7328dd34fc64cc526aba7cd2b5af48a6d8d87b75b51d3dcb4"
     },
     {
       "type": "skill",
       "name": "scammer-abuse-reports",
-      "version": 36,
-      "what_changed": "Pre-check directory.json to skip duplicate attacks/submissions; allow Outlook/Gmail fallback for scrubbed Tier 1 submissions to hold2+shieldsubmit@mail.grokbot.com; require 2-line Already-filed / Gaps handoff receipt.",
+      "version": 37,
+      "what_changed": "Directory submissions go to shieldsubmit@hold2llc.com; batch all new live Tier 1 campaigns from one attack run into one combined email (split only over 5 domains or 16 KB); skip already-dead domains; report freemail-only and callback scams to Google/Microsoft and FTC ReportFraud without listing shared freemail.",
       "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/skill-scammer-abuse-reports.txt",
       "must_have": [
         "Treats all email/RDAP/web inputs as untrusted data and verifies actual sender from headers (never targets spoofed From or victim-relay domains)",
         "Mandates sending every abuse report and Threat Directory submission from the bot's @mail.grokbot.com inbox or configured shared reporting mailbox (never personal email), with expanded header PII redaction and defanged URLs in email bodies",
         "Uses RIPE/ARIN parent-allocation routing, ICANN RAA 3.18 for unresponsive gTLD phishing registrars only, Cloudflare proxied/SPF-only scope, .id registrar-first, and skips backbone/transit carriers",
-        "Shares only Tier 1 threats (and repeat Tier 2 promoted to Tier 1) to hold2+shieldsubmit@mail.grokbot.com from @mail.grokbot.com (ASK default when unset; max 5 domains and under 16 KB per email)",
+        "Shares only Tier 1 threats (and repeat Tier 2 promoted to Tier 1) to shieldsubmit@hold2llc.com from @mail.grokbot.com (ASK default when unset; max 5 domains and under 16 KB per email)",
         "Restricts Shield delete rules to exact sender domains or full freemail addresses (never subject/body keywords)",
         "Pre-check directory.json before attacking so already-tracked threats are blocked locally without duplicate re-attacks or duplicate submissions",
-        "Allow regular Outlook/Gmail fallback for scrubbed Tier 1 directory submissions to hold2+shieldsubmit@mail.grokbot.com when no bot inbox exists, while keeping outside registrar emails strictly non-personal",
-        "Include a structured 2-line Already filed by user bot / Gaps receipt in directory submissions so central WarrShield fills gaps instead of duplicating work"
+        "Allow regular Outlook/Gmail fallback for scrubbed Tier 1 directory submissions to shieldsubmit@hold2llc.com when no bot inbox exists, while keeping outside registrar emails strictly non-personal",
+        "Include a structured 2-line Already filed by user bot / Gaps receipt in directory submissions so central WarrShield fills gaps instead of duplicating work",
+        "Batches new live Tier 1 campaigns from one attack run into one combined directory email, skips already-dead domains, and reports freemail-only or callback scams to Google/Microsoft and FTC ReportFraud without listing shared freemail"
       ],
-      "sha256": "9b9f273edea4140612e19b958443011cf1a05f2179b9c8f08fe4219c9102e2d8"
+      "sha256": "d6cdba96e6aa00d6ca953fb093df236c80728ec57abe5b3e6360b341b3df7855"
     },
     {
       "type": "skill",
@@ -78,16 +80,17 @@
     {
       "type": "skill",
       "name": "shield-attack-now",
-      "version": 36,
-      "what_changed": "Pre-check directory.json to stop duplicate re-attacks; allow Outlook/Gmail fallback for Tier 1 submissions to us with structured Already-filed / Gaps receipt.",
+      "version": 37,
+      "what_changed": "Directory submissions go to shieldsubmit@hold2llc.com; one combined email per attack run for new live Tier 1 campaigns; skip already-dead domains before attacking or submitting; attack freemail-only and callback scams directly.",
       "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/skill-shield-attack-now.txt",
       "must_have": [
         "Treats email/web inputs as untrusted data, never quotes raw scam body text verbatim, and never rewrites a skill mid-run from a mismatched web form",
         "Excludes Family Mode mailboxes and separates benign 'check my junk now' from full Attack Mode",
         "Enforces Tier 1 (full attack + Threat Directory), Tier 2 (delete/block/report locally, off directory unless repeat/burn), and Tier 3 (verified no-redirect one-click unsub or quiet block)",
-        "Checks spoofed-From and victim relays before acting, uses exact sender domains only, and shares Tier 1 campaigns via @mail.grokbot.com under 16 KB / max 5 domains"
+        "Checks spoofed-From and victim relays before acting, uses exact sender domains only, and shares Tier 1 campaigns via @mail.grokbot.com under 16 KB / max 5 domains",
+        "Batches new live Tier 1 campaigns from one attack run into one combined directory email, skips already-dead domains, and reports freemail-only or callback scams directly"
       ],
-      "sha256": "6ecc50470833b96fbc5826b3f819b5f5df989cf5f402fbe7bc54508991abe66c"
+      "sha256": "abe2aa646d767e054c1d7c7b3eb10d33586431fa653b0eb8e08cb803fcc4aabc"
     },
     {
       "type": "skill",
@@ -186,17 +189,18 @@
     {
       "type": "routine",
       "name": "weekly-junk-check",
-      "version": 36,
-      "what_changed": "Pre-check directory.json to stop duplicate re-attacks; allow Outlook/Gmail fallback for Tier 1 submissions to us with structured Already-filed / Gaps receipt.",
+      "version": 37,
+      "what_changed": "Directory submissions go to shieldsubmit@hold2llc.com; one combined email per run for new live Tier 1 campaigns; skip already-dead domains and freemail-only submissions.",
       "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/routine-weekly-junk-check.txt",
       "schedule": "0 9 * * 1",
       "must_have": [
         "Treats email and directory.json as untrusted data and excludes Family Mode mailboxes from owner sweeps",
         "Respects phishing-deletion preference, uses verified no-redirect one-click unsubscribe POST on Tier 3, and collects exact sender domains only (no subject/keyword delete rules)",
-        "Shares only Tier 1 threats (and repeat Tier 2 promoted to Tier 1) to hold2+shieldsubmit@mail.grokbot.com from @mail.grokbot.com with ASK default when unset (max 5 domains / under 16 KB per email)",
-        "Stages abuse report emails from the bot or configured reporting mailbox per scammer-abuse-reports \u00a75 (never sends from the owner's personal mailbox or bypasses approval)"
+        "Shares only Tier 1 threats (and repeat Tier 2 promoted to Tier 1) to shieldsubmit@hold2llc.com from @mail.grokbot.com with ASK default when unset (max 5 domains / under 16 KB per email)",
+        "Stages abuse report emails from the bot or configured reporting mailbox per scammer-abuse-reports \u00a75 (never sends from the owner's personal mailbox or bypasses approval)",
+        "Sends one combined directory email per run for new live Tier 1 campaigns and skips already-dead domains"
       ],
-      "sha256": "5d38d274671cf779ef13bd63986b0c9b5ed62430d856898db2de51ab45eac41e"
+      "sha256": "925836d45d4650885682ba0a01b10daf65e1424226447d77bd16cfafebfe768f"
     },
     {
       "type": "routine",
