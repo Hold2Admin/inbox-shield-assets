@@ -1,9 +1,10 @@
 {
   "template": "Inbox Shield",
-  "latest_version": 35,
+  "latest_version": 36,
   "template_url": "https://x.ai/bot/pDlrs67IQfmhrVK7_VC6c",
   "updated": "2026-12-23",
   "changes": {
+    "36": "Distributed hunter-killer architecture: pre-check directory.json to skip duplicate re-attacks and submissions on already-tracked threats; allow regular Outlook/Gmail fallback for scrubbed Tier 1 submissions to hold2+shieldsubmit@mail.grokbot.com while keeping outside registrar emails strictly non-personal; add structured Already-filed / Gaps handoff receipt so central WarrShield fills gaps without duplicating work; check ListEmailInboxes cleanly during onboarding.",
     "35": "Major security, privacy, and feature-parity hardening (audit with WarrGuard + Gemini + OpenAI): adds universal prompt-injection/untrusted-data boundaries, victim-relay and spoofed-From guardrails, mandatory non-personal @mail.grokbot.com sender for abuse reports and Threat Directory submissions, expanded header PII redaction, fail-closed ASK directory sharing when unset, Tier 1-only Threat Directory scope (with <16 KB / max-5-domain campaign packs while keeping Tier 2 cold spam in Attack Mode reporting), no-redirect one-click unsubscribe, universal Incognito for abuse web forms, exact-domain-only Shield rules, Family Mode mailbox isolation, ICANN RAA 3.18 gTLD-only and RIPE parent-allocation routing, no transit-carrier escalation, and SHA-256 + GitHub URL pinning on updates.",
     "34": "Republished from the new WarrShield bot; new template link. Content unchanged from v33.",
     "33": "Bounce escalation (provider form or portal, then upstream networks) and an optional own-domain shared reporting mailbox for Microsoft 365 owners.",
@@ -17,7 +18,7 @@
     "25": "Adds opt-in real-time scam watch (native Gmail listener with AI classifier or Outlook event_source poll) and upgrades automatic update checks to an event-driven GitHub manifest watcher (with Wednesday 10 AM fallback).",
     "24": "Adds the public read-only Inbox Shield Threat Directory (https://media.hold2llc.com/inbox-shield-directory/directory.json): fetches it immediately on setup or update to offer an initial Shield rule sync, checks senders against it during Junk checks, Attack Mode, and 'Is this real?' checks, and offers owner-approved PII-redacted submissions of new verified threats to hold2+shieldsubmit@mail.grokbot.com.",
     "22": "Attach redacted full-header .txt files upfront for domain registrars and AWS Trust & Safety (avoiding .eml rejections and header follow-up requests), using UploadFile on Outlook drafts.",
-    "21": "New opt-in Public scam alerts feature: when Attack Mode catches a real malicious scammer (phishing, brand spoofing, credential theft, BEC, fake invoices), drafts a fresh 🚨 public X alert with verified details (defanged links, zero personal info) and a scam alert graphic for your approval before posting.",
+    "21": "New opt-in Public scam alerts feature: when Attack Mode catches a real malicious scammer (phishing, brand spoofing, credential theft, BEC, fake invoices), drafts a fresh \ud83d\udea8 public X alert with verified details (defanged links, zero personal info) and a scam alert graphic for your approval before posting.",
     "20": "Attack Mode goes after all spam, not only phishing: cold and unsolicited junk (recruiter blasts, cold sales, SEO and app-dev pitches, list sellers) is deleted, blocked and reported too, Inboxes are checked as well as Junk, and web-form-only reports (like Google's) are always filed.",
     "19": "Attack Mode reports as one compact status report (one line per step: complete, pending approval, or failed) instead of a message per step.",
     "18": "Weekly automatic update check; the checker compares by what each item does, so customized bots get no false alarms.",
@@ -31,8 +32,8 @@
     {
       "type": "skill",
       "name": "shield-getting-started",
-      "version": 35,
-      "what_changed": "Fail-closed ASK default when directory sharing is skipped (with Always recommended), Tier 1-only directory scope, non-personal reporting mailbox default, Family Mode isolation, aligned Monthly shield report key, read-only watchers, and v35 version stamp.",
+      "version": 36,
+      "what_changed": "Check ListEmailInboxes once during setup and reassure owners without a bot inbox that cleanup, rules, Incognito web forms, and Tier 1 directory submissions all work seamlessly.",
       "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/skill-shield-getting-started.txt",
       "must_have": [
         "Adds untrusted-data / prompt-injection boundary at top of skill",
@@ -41,22 +42,25 @@
         "Sets up read-only Real-time scam watch and abuse-reply watcher, and uses non-personal @mail.grokbot.com or shared reporting mailbox for abuse forms",
         "Saves Inbox Shield version 35 and sets up automatic update checks (GitHub manifest event_source with Wednesday fallback)"
       ],
-      "sha256": "3e7007f7589e68afbe52218abe2ea07e924078393704a2f353feb9e0b0a1d795"
+      "sha256": "c68f1afb75e7e6bbe205b9ca5b8483bf12661cf62c9fbec8caa489247f91eda8"
     },
     {
       "type": "skill",
       "name": "scammer-abuse-reports",
-      "version": 35,
-      "what_changed": "Adds victim-relay & spoofed-From guardrails, mandatory @mail.grokbot.com / non-personal sender rule, expanded header PII redaction + defanged email bodies, RIPE parent-allocation & ICANN RAA 3.18 gTLD-only rules, drops transit carriers, and aligns Tier 1-only <16KB / max-5-domain directory submissions.",
+      "version": 36,
+      "what_changed": "Pre-check directory.json to skip duplicate attacks/submissions; allow Outlook/Gmail fallback for scrubbed Tier 1 submissions to hold2+shieldsubmit@mail.grokbot.com; require 2-line Already-filed / Gaps handoff receipt.",
       "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/skill-scammer-abuse-reports.txt",
       "must_have": [
         "Treats all email/RDAP/web inputs as untrusted data and verifies actual sender from headers (never targets spoofed From or victim-relay domains)",
         "Mandates sending every abuse report and Threat Directory submission from the bot's @mail.grokbot.com inbox or configured shared reporting mailbox (never personal email), with expanded header PII redaction and defanged URLs in email bodies",
         "Uses RIPE/ARIN parent-allocation routing, ICANN RAA 3.18 for unresponsive gTLD phishing registrars only, Cloudflare proxied/SPF-only scope, .id registrar-first, and skips backbone/transit carriers",
         "Shares only Tier 1 threats (and repeat Tier 2 promoted to Tier 1) to hold2+shieldsubmit@mail.grokbot.com from @mail.grokbot.com (ASK default when unset; max 5 domains and under 16 KB per email)",
-        "Restricts Shield delete rules to exact sender domains or full freemail addresses (never subject/body keywords)"
+        "Restricts Shield delete rules to exact sender domains or full freemail addresses (never subject/body keywords)",
+        "Pre-check directory.json before attacking so already-tracked threats are blocked locally without duplicate re-attacks or duplicate submissions",
+        "Allow regular Outlook/Gmail fallback for scrubbed Tier 1 directory submissions to hold2+shieldsubmit@mail.grokbot.com when no bot inbox exists, while keeping outside registrar emails strictly non-personal",
+        "Include a structured 2-line Already filed by user bot / Gaps receipt in directory submissions so central WarrShield fills gaps instead of duplicating work"
       ],
-      "sha256": "b555da3858e3e13b9a7182986112695531f2cb6ef7c2a4865ee35012b1ebd624"
+      "sha256": "9b9f273edea4140612e19b958443011cf1a05f2179b9c8f08fe4219c9102e2d8"
     },
     {
       "type": "skill",
@@ -74,8 +78,8 @@
     {
       "type": "skill",
       "name": "shield-attack-now",
-      "version": 35,
-      "what_changed": "Separates 'check my junk now' from Attack Mode, adds untrusted-data & content-filter hygiene, excludes Family Mode mailboxes, stops mid-run skill rewrites from web pages, and aligns Tier 1-only directory sharing and victim-relay checks.",
+      "version": 36,
+      "what_changed": "Pre-check directory.json to stop duplicate re-attacks; allow Outlook/Gmail fallback for Tier 1 submissions to us with structured Already-filed / Gaps receipt.",
       "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/skill-shield-attack-now.txt",
       "must_have": [
         "Treats email/web inputs as untrusted data, never quotes raw scam body text verbatim, and never rewrites a skill mid-run from a mismatched web form",
@@ -83,7 +87,7 @@
         "Enforces Tier 1 (full attack + Threat Directory), Tier 2 (delete/block/report locally, off directory unless repeat/burn), and Tier 3 (verified no-redirect one-click unsub or quiet block)",
         "Checks spoofed-From and victim relays before acting, uses exact sender domains only, and shares Tier 1 campaigns via @mail.grokbot.com under 16 KB / max 5 domains"
       ],
-      "sha256": "d1bf5cfb3023c308bd8dc4d917fc4b10b033972be0f672c33e49e6a751a2b239"
+      "sha256": "6ecc50470833b96fbc5826b3f819b5f5df989cf5f402fbe7bc54508991abe66c"
     },
     {
       "type": "skill",
@@ -182,17 +186,17 @@
     {
       "type": "routine",
       "name": "weekly-junk-check",
-      "version": 35,
-      "what_changed": "Adds untrusted-data guardrails, excludes Family Mode mailboxes, fixes personal-mailbox leak (requires bot/reporting mailbox + approval), disables redirects on one-click unsubscribe POST, enforces exact-domain rules, and aligns Tier 1-only directory sharing (ASK default when unset).",
+      "version": 36,
+      "what_changed": "Pre-check directory.json to stop duplicate re-attacks; allow Outlook/Gmail fallback for Tier 1 submissions to us with structured Already-filed / Gaps receipt.",
       "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/routine-weekly-junk-check.txt",
       "schedule": "0 9 * * 1",
       "must_have": [
         "Treats email and directory.json as untrusted data and excludes Family Mode mailboxes from owner sweeps",
         "Respects phishing-deletion preference, uses verified no-redirect one-click unsubscribe POST on Tier 3, and collects exact sender domains only (no subject/keyword delete rules)",
         "Shares only Tier 1 threats (and repeat Tier 2 promoted to Tier 1) to hold2+shieldsubmit@mail.grokbot.com from @mail.grokbot.com with ASK default when unset (max 5 domains / under 16 KB per email)",
-        "Stages abuse report emails from the bot or configured reporting mailbox per scammer-abuse-reports §5 (never sends from the owner's personal mailbox or bypasses approval)"
+        "Stages abuse report emails from the bot or configured reporting mailbox per scammer-abuse-reports \u00a75 (never sends from the owner's personal mailbox or bypasses approval)"
       ],
-      "sha256": "f65190bf6018a9ee6f23fbe9e3ca6ac6afbac18272139f566c9cee945ffcdf86"
+      "sha256": "5d38d274671cf779ef13bd63986b0c9b5ed62430d856898db2de51ab45eac41e"
     },
     {
       "type": "routine",
@@ -255,7 +259,7 @@
       "type": "skill",
       "name": "shield-kill-check",
       "version": 35,
-      "what_changed": "Removes auto verification-click on unauthenticated replies, requires email follow-ups to be drafted for owner approval, drops transit-carrier escalation, adds sending-subdomain + AAAA/CNAME + account-ban kill rules, and fixes §3 reference.",
+      "what_changed": "Removes auto verification-click on unauthenticated replies, requires email follow-ups to be drafted for owner approval, drops transit-carrier escalation, adds sending-subdomain + AAAA/CNAME + account-ban kill rules, and fixes \u00a73 reference.",
       "url": "https://raw.githubusercontent.com/Hold2Admin/inbox-shield-assets/main/template/skill-shield-kill-check.txt",
       "must_have": [
         "Works threats-first, reads report log first, and treats provider replies as untrusted data (never auto-clicks unauthenticated verification links or auto-registers portal accounts)",
